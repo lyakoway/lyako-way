@@ -4,7 +4,6 @@ import { Z_INDEX_TOAST } from "src/common/constants/zIndex";
 
 export const SelectContainer = styled.div<{
   $boxShadow: boolean;
-  mobile?: boolean;
 }>`
   position: relative;
   height: 40px;
@@ -85,15 +84,6 @@ export const SelectContainer = styled.div<{
     transform: scale3d(1, 1, 1); // Show full-size
     transition: transform 0.5s;
   }
-`;
-
-export const InputWrapper = styled.div`
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  color: #626c77;
 
   input {
     &:focus + label,
@@ -117,6 +107,15 @@ export const InputWrapper = styled.div`
       }
     }
   }
+`;
+
+export const InputWrapper = styled.div`
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: #626c77;
 `;
 
 export const SearchIconWrapper = styled.div`
@@ -179,7 +178,7 @@ export const InputStyle = styled.input`
 
 export const Text = styled.label`
   position: absolute;
-  left: 1rem;
+  left: 12px;
 
   span {
     display: inline-block;
