@@ -16,7 +16,10 @@ import { Input } from "src/ui/Input";
 import getPhoneRaw from "src/common/utils/getPhoneRaw";
 import getValidateErrorTextPhone from "src/common/utils/getValidateErrorTextPhone";
 import { getMobileOperatingSystem, isIos } from "src/common/utils";
-import { formatPhone } from "src/common/utils/getFormatPhone";
+import {
+  getFormatPhone,
+  getFormatPhoneEn,
+} from "src/common/utils/getFormatPhone";
 
 interface IInputPhoneProps {
   label?: string;
@@ -24,7 +27,16 @@ interface IInputPhoneProps {
   type?: "text" | "email" | "submit" | "password" | "tel";
   setPhone?: (value: string) => void;
   phone?: string;
+  langName?: string;
 }
+
+const changeHandlerFormatPhone = (valueInput: string): string => {
+  const clearedPhone = valueInput ? getPhoneRaw(valueInput) : "";
+  const standardPhoneLength =
+    clearedPhone?.length > 10 ? clearedPhone.substring(0, 10) : clearedPhone;
+
+  return getFormatPhone(standardPhoneLength);
+};
 
 export const InputPhone: FC<IInputPhoneProps> = ({
   label = "",
@@ -32,21 +44,19 @@ export const InputPhone: FC<IInputPhoneProps> = ({
   type = "text",
   setPhone = () => {},
   phone = "",
+  langName = "russia",
 }) => {
   const fieldRef = useRef<HTMLInputElement>(null);
   const [errorDescription, setErrorDescription] = useState<string>("");
 
   const changeHandler = (valueInput: string) => {
-    const clearedPhone = valueInput ? getPhoneRaw(valueInput) : "";
-    const standardPhoneLength =
-      clearedPhone?.length > 10 ? clearedPhone.substring(0, 10) : clearedPhone;
+    const inputPhone =
+      langName === "russia"
+        ? changeHandlerFormatPhone(valueInput)
+        : getFormatPhoneEn(valueInput);
 
-    setPhone(formatPhone(standardPhoneLength));
-    if (
-      !!clearedPhone &&
-      clearedPhone !== "+" &&
-      clearedPhone?.trim() !== "+7"
-    ) {
+    setPhone(inputPhone);
+    if (!!valueInput && valueInput !== "+" && valueInput?.trim() !== "+7") {
       setErrorDescription("");
     }
   };
@@ -55,7 +65,10 @@ export const InputPhone: FC<IInputPhoneProps> = ({
     (changePhoneValue: string) => {
       let validatorErrorTextPhone = "";
       if (changePhoneValue?.length) {
-        validatorErrorTextPhone = getValidateErrorTextPhone(changePhoneValue);
+        validatorErrorTextPhone = getValidateErrorTextPhone(
+          changePhoneValue,
+          langName
+        );
 
         if (validatorErrorTextPhone) {
           setErrorDescription(validatorErrorTextPhone);
@@ -104,7 +117,7 @@ export const InputPhone: FC<IInputPhoneProps> = ({
       ref={fieldRef}
       description={errorDescription}
       label={label}
-      placeholder={"+7 (___) ___-__-__"}
+      placeholder={langName === "russia" ? "+7 (___) ___-__-__" : placeholder}
       type={type}
       changeHandler={changeHandler}
       value={phone}
