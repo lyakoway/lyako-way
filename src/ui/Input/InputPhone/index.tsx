@@ -1,17 +1,5 @@
 import { FC, useCallback, useEffect, useRef, useState } from "react";
 
-import {
-  SelectContainer,
-  InputWrapper,
-  SearchIconWrapper,
-  DeleteIconWrapper,
-  InputStyle,
-  Text,
-} from "./style";
-// import { getCommonIcon } from '../Icon';
-// import { useAppDispatch } from '../../../store';
-// import { setSearchShopFilter } from '../../../reducers/sort-slice';
-
 import { Input } from "src/ui/Input";
 import getPhoneRaw from "src/common/utils/getPhoneRaw";
 import getValidateErrorTextPhone from "src/common/utils/getValidateErrorTextPhone";
@@ -76,7 +64,7 @@ export const InputPhone: FC<IInputPhoneProps> = ({
       }
       return !validatorErrorTextPhone ? changePhoneValue : "";
     },
-    [phone]
+    [setErrorDescription, getValidateErrorTextPhone]
   );
 
   const onFocusHandler = () => {
