@@ -5,11 +5,11 @@
 export const SITE_URL = "https://lyakoway.vercel.app";
 export const SITE_NAME = "LYAKOWAY";
 
-export const SITE_TITLE = "LYAKOWAY — Мазуренко Алексей, AI / LLM Engineer";
+export const SITE_TITLE = "LYAKOWAY — Alexey Mazurenko, AI / LLM Engineer";
 
 export const SITE_DESCRIPTION =
-  "Мазуренко Алексей (lyakoway) — AI / LLM Engineer: production RAG, " +
-  "AI-агенты, Text-to-SQL. Портфолио, резюме, контакты.";
+  "Alexey Mazurenko (lyakoway) — AI / LLM Engineer: production RAG, " +
+  "AI agents, Text-to-SQL. Portfolio, resume, contacts.";
 
 // og:image — английская версия баннера: превью в мессенджерах и соцсетях
 // (LinkedIn, Telegram и т.д.) смотрят в основном не русскоязычные.
