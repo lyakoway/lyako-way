@@ -11,7 +11,9 @@ export const SITE_DESCRIPTION =
   "Мазуренко Алексей (lyakoway) — AI / LLM Engineer: production RAG, " +
   "AI-агенты, Text-to-SQL. Портфолио, резюме, контакты.";
 
-export const OG_IMAGE = `${SITE_URL}/static/og/lyakoway-og.png`;
+// og:image — английская версия баннера: превью в мессенджерах и соцсетях
+// (LinkedIn, Telegram и т.д.) смотрят в основном не русскоязычные.
+export const OG_IMAGE = `${SITE_URL}/static/og/lyakoway-og-en.png`;
 
 // Разметка Schema.org: связывает бренд «lyakoway» с человеком и сайтом —
 // по этому запросу поисковику иначе не за что зацепиться, кроме текста
