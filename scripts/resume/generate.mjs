@@ -48,8 +48,8 @@ const content = {
       },
       linkedin: {
         label: "LinkedIn",
-        value: "linkedin.com/in/alexey-mazurenko-63068941b",
-        href: "https://www.linkedin.com/in/alexey-mazurenko-63068941b/",
+        value: "linkedin.com/in/alexey-mazurenko-ai",
+        href: "https://www.linkedin.com/in/alexey-mazurenko-ai/",
         icon: "linkedin",
       },
       website: {
@@ -207,8 +207,8 @@ const content = {
       },
       linkedin: {
         label: "LinkedIn",
-        value: "linkedin.com/in/alexey-mazurenko-63068941b",
-        href: "https://www.linkedin.com/in/alexey-mazurenko-63068941b/",
+        value: "linkedin.com/in/alexey-mazurenko-ai",
+        href: "https://www.linkedin.com/in/alexey-mazurenko-ai/",
         icon: "linkedin",
       },
       website: {

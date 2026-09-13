@@ -28,7 +28,7 @@ export const CONTACT_GITHUB: ContactLink = {
 
 export const CONTACT_LINKEDIN: ContactLink = {
   label: "LinkedIn",
-  href: "https://www.linkedin.com/in/alexey-mazurenko-63068941b/",
+  href: "https://www.linkedin.com/in/alexey-mazurenko-ai/",
 };
 
 export const CONTACT_PROFILES: ContactLink[] = [

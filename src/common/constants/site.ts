@@ -39,7 +39,7 @@ export const PERSON_JSON_LD = {
       ],
       sameAs: [
         "https://github.com/lyakoway",
-        "https://www.linkedin.com/in/alexey-mazurenko-63068941b/",
+        "https://www.linkedin.com/in/alexey-mazurenko-ai/",
         "https://t.me/amazurenk",
       ],
     },
