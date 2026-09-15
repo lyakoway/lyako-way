@@ -34,8 +34,8 @@ export const Brand = styled.p`
     letter-spacing: 2.8px;
 
     svg {
-      width: 24px;
-      height: 24px;
+      width: 32px;
+      height: 32px;
     }
   }
 `;
