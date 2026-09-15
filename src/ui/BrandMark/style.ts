@@ -23,8 +23,8 @@ export const Brand = styled.p`
      Сам знак — one-path silhouette с fill=currentColor: красится этим color. */
   svg {
     flex-shrink: 0;
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
     margin-right: 1px;
   }
 
