@@ -1,9 +1,9 @@
 import styled from "styled-components";
 
-// Знак бренда «LYAK⊙WAY»: вместо «O» — круг (идеальная фигура, путь к
-// совершенству) с искрой внутри (AI). Кольцо рисуется цветом текста,
-// искра — акцентом, поэтому знак живёт в обеих темах без отдельных файлов.
-// Буквы — белые, как в мини-знаке тоста (см. ToastLogo в ButtonHeart).
+// Знак бренда «LYAK⊙WAY»: вместо «O» — шестиугольное кольцо (путь к
+// совершенству) со стрелкой вверх (рост, AI). Кольцо рисуется цветом текста
+// (stroke=currentColor), стрелка — акцентным правилом ниже, поэтому знак
+// живёт в обеих темах без отдельных файлов. Буквы — белые.
 export const Brand = styled.p`
   display: inline-flex;
   align-items: center;
@@ -19,16 +19,13 @@ export const Brand = styled.p`
   white-space: nowrap;
 
   /* Знак стоит на месте «O», поэтому по бокам — только межбуквенный зазор
-     (letter-spacing уже добавлен после «K» и после знака). */
+     (letter-spacing уже добавлен после «K» и после знака).
+     Сам знак — one-path silhouette с fill=currentColor: красится этим color. */
   svg {
     flex-shrink: 0;
     width: 18px;
     height: 18px;
     margin-right: 1px;
-  }
-
-  svg path {
-    fill: ${({ theme }) => theme.color.basic.primaryLight};
   }
 
   @media (min-width: 580px) {

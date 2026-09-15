@@ -51,13 +51,10 @@ export const MarkWrapper = styled.div`
   align-items: center;
   margin: 0 6px;
 
-  /* Кольцо толще базовых 1.6 — иначе знак выглядит легче букв с обводкой.
-     Цвет кольца наследуется от LogoSign, искра белая — как обводка букв. */
-  svg circle {
-    stroke-width: 2;
-  }
-
-  svg path {
-    fill: #ffffff;
+  /* Знак — one-path silhouette с fill=currentColor:
+     наследует оранжевый цвет букв LogoSign. */
+  svg {
+    width: 42px;
+    height: 42px;
   }
 `;

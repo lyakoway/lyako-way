@@ -177,10 +177,10 @@ export const ToastHeart = styled.span`
   }
 `;
 
-// Мини-версия фирменного знака «lyak◎way» для строки тоста: белые
-// буквы (Exo 2), кольцо — цветом текста, искра — оранжевым акцентом,
-// как у знака в сайдбаре (BrandMark). В кегль текста тоста, без обводки
-// и выделения шрифта.
+// Мини-версия фирменного знака «lyak⬡way» для строки тоста: белые
+// буквы (Exo 2), кольцо — цветом текста, голова стрелки — оранжевым
+// акцентом, как у знака в сайдбаре (BrandMark). В кегль текста тоста,
+// без обводки и выделения шрифта.
 export const ToastLogo = styled.span`
   display: inline-flex;
   align-items: center;
@@ -199,11 +199,10 @@ export const ToastLogo = styled.span`
     height: 1.1em;
   }
 
-  svg circle {
-    stroke-width: 2;
-  }
-
-  svg path {
-    fill: ${({ theme }) => theme.color.basic.primaryLight};
+  /* Знак — one-path silhouette с fill=currentColor:
+     наследует белый цвет тоста. */
+  svg {
+    width: 1.1em;
+    height: 1.1em;
   }
 `;

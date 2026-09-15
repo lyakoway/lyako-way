@@ -4,8 +4,9 @@ import { Logo, LogoSign, MarkWrapper } from "./style";
 import { ReactComponent as LyakoMark } from "src/common/icon/logo/LyakoMark.svg";
 import Link from "src/ui/Link";
 
-// Тот же знак, что в визитке (src/ui/BrandMark): круг с искрой вместо «O».
-// Здесь кольцо наследует оранжевый цвет букв, искра — белая, как обводка букв.
+// Тот же знак, что в визитке (src/ui/BrandMark): шестиугольник со стрелкой
+// вместо «O».
+// Здесь кольцо наследует оранжевый цвет букв, стрелка — белая, как обводка букв.
 const LogoLook = () => (
   <Link href="/">
     <Logo>
