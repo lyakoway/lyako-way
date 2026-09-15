@@ -11,9 +11,10 @@ export const SITE_DESCRIPTION =
   "Alexey Mazurenko (lyakoway) — AI / LLM Engineer: production RAG, " +
   "AI agents, Text-to-SQL. Portfolio, resume, contacts.";
 
-// og:image — английская версия баннера: превью в мессенджерах и соцсетях
-// (LinkedIn, Telegram и т.д.) смотрят в основном не русскоязычные.
-export const OG_IMAGE = `${SITE_URL}/static/og/lyakoway-og-en.png`;
+// og:image — единый баннер для обеих языковых версий: текст на нём английский,
+// а превью в мессенджерах и соцсетях (LinkedIn, Telegram и т.д.) смотрят
+// в основном не русскоязычные.
+export const OG_IMAGE = `${SITE_URL}/static/og/lyakoway-og.png`;
 
 // Разметка Schema.org: связывает бренд «lyakoway» с человеком и сайтом —
 // по этому запросу поисковику иначе не за что зацепиться, кроме текста
