@@ -50,8 +50,8 @@ import {
   ResultBlockTitle,
   ProfileLead,
   ProfilePara,
-  HighlightGrid,
-  HighlightCard,
+  HighlightBox,
+  HighlightList,
 } from "./style";
 
 const IconExperience = () => (
@@ -471,18 +471,30 @@ const Resume = () => {
           </SectionIcon>
           <SectionTitle>{resumeCv.profileTitle}</SectionTitle>
         </SectionHead>
-        <Reveal as={ProfileLead} x={64} y={0} delay={90}>
-          {resumeCv.profile.map((paragraph) => (
-            <ProfilePara key={paragraph}>{paragraph}</ProfilePara>
-          ))}
-        </Reveal>
-        <HighlightGrid aria-label={resumeCv.highlightsTitle}>
-          {resumeCv.highlights.map((item, i) => (
-            <Reveal as={HighlightCard} key={item} x={64} y={0} delay={120 + i * 90}>
-              {item}
+        {/* Профиль в том же «дереве» страницы, что и секции ниже: ствол слева,
+            у каждой карточки — свой узел с веткой (профиль и «В цифрах»). */}
+        <Timeline>
+          <TimelineItem>
+            <Reveal as={ProfileLead} x={64} y={0} delay={90}>
+              <ResultBlockTitle>{resumeCv.aboutTitle}</ResultBlockTitle>
+              {resumeCv.profile.map((paragraph) => (
+                <ProfilePara key={paragraph}>{paragraph}</ProfilePara>
+              ))}
             </Reveal>
-          ))}
-        </HighlightGrid>
+          </TimelineItem>
+          <TimelineItem>
+            <Reveal as={HighlightBox} x={64} y={0} delay={120}>
+              <ResultBlockTitle>{resumeCv.highlightsTitle}</ResultBlockTitle>
+              <HighlightList>
+                {resumeCv.highlights.map((item, i) => (
+                  <Reveal as="li" key={item} x={64} y={0} delay={150 + i * 90}>
+                    {item}
+                  </Reveal>
+                ))}
+              </HighlightList>
+            </Reveal>
+          </TimelineItem>
+        </Timeline>
       </Section>
 
       <Section>

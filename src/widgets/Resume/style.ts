@@ -625,8 +625,14 @@ export const ProfileLead = styled.div`
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 16px;
+  /* Отступ до следующей записи дерева даёт TimelineItem — здесь без margin,
+     чтобы ритм совпадал с карточками опыта. */
   padding: 14px 16px;
+
+  /* Заголовок с оранжевой линией: его нижний отступ даёт flex-gap. */
+  ${ResultBlockTitle} {
+    margin-bottom: 0;
+  }
   /* Подсветка при наведении — как у карточки опыта (EntryCard). */
   transition: border-color 0.25s ease, background 0.25s ease;
 
@@ -658,32 +664,48 @@ export const ProfilePara = styled.p`
   }
 `;
 
-export const HighlightGrid = styled.ul`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  @media (min-width: 580px) {
-    grid-template-columns: 1fr 1fr;
-  }
-`;
-
-export const HighlightCard = styled.li`
+/* «В цифрах» — карточка с заголовком-шапкой и списком: у каждого пункта
+   оранжевый маркер слева, как у абзацев профиля выше. */
+export const HighlightBox = styled.div`
   ${cardSurface};
-  padding: 12px 14px;
-  color: ${PANEL_TEXT};
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.45;
+  padding: 14px 16px;
   /* Подсветка при наведении — как у карточки опыта (EntryCard). */
   transition: border-color 0.25s ease, background 0.25s ease;
 
   &:hover {
     background: ${PANEL_ELEVATED_HOVER};
     border-color: rgba(255, 255, 255, 0.22);
+  }
+`;
+
+export const HighlightList = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    color: ${PANEL_TEXT};
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: ${({ theme }) => theme.color.basic.primary};
+    }
   }
 `;
 

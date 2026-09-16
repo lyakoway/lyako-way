@@ -592,6 +592,8 @@ export interface ResumeCvProps {
   viewLabel: string;
   // Короткий профиль в начале /cv — тот же тезис, что в PDF.
   profileTitle: string;
+  // Заголовок карточки с абзацами профиля (внутри секции «Профиль»).
+  aboutTitle: string;
   profile: string[];
   highlightsTitle: string;
   highlights: string[];
