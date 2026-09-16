@@ -51,8 +51,10 @@ const getAppHeadContent = (canonical: string) => (
     <meta property="og:description" content={SITE_DESCRIPTION} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={OG_IMAGE} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {/* Размеры должны совпадать с фактическими у файла в public/static/og —
+        при замене баннера обновить и здесь. */}
+    <meta property="og:image:width" content="2048" />
+    <meta property="og:image:height" content="768" />
     <meta property="og:image:alt" content={SITE_TITLE} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={SITE_TITLE} />
