@@ -46,15 +46,15 @@ const getAppHeadContent = (canonical: string) => (
     {/* Open Graph / Twitter — превью ссылки в мессенджерах и соцсетях. */}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={SITE_TITLE} />
     <meta property="og:description" content={SITE_DESCRIPTION} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={OG_IMAGE} />
     {/* Размеры должны совпадать с фактическими у файла в public/static/og —
         при замене баннера обновить и здесь. */}
-    <meta property="og:image:width" content="2048" />
-    <meta property="og:image:height" content="768" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={SITE_TITLE} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={SITE_TITLE} />
