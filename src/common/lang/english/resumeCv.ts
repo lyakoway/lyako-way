@@ -72,16 +72,16 @@ export const resumeCv: ResumeCvProps = {
           text: "A multi-agent analytics platform automating the path from a user's question to a ready analytical result.",
           details: [
             {
-              label: "Data Agent",
+              label: "Atlas — AI analyst",
               text: "turns natural-language questions into SQL, runs multi-step data analysis, detects trends and deviations, and produces tables, charts and analytical conclusions.",
             },
             {
-              label: "Knowledge Agent (RAG)",
+              label: "Doc — RAG agent",
               text: "answers questions over internal technical documentation and uploaded files (PDF, Word, Excel), grounded in the retrieved sources.",
             },
             {
               label: "Architecture",
-              text: "Python / FastAPI → SQLAlchemy → Agent Loop (ReAct) → Tool Calling → Text-to-SQL → SQL guard → PostgreSQL / ClickHouse → analytics layer → SSE → React / TypeScript, GLM-4.6 default (OpenAI / Anthropic interchangeable), the Knowledge Agent's RAG core — hybrid retrieval BM25 + vector embeddings (fastembed) → LLM → source citation.",
+              text: "Python / FastAPI → SQLAlchemy → Agent Loop (ReAct) → Tool Calling → Text-to-SQL → SQL guard → PostgreSQL / ClickHouse → analytics layer → SSE → React / TypeScript, GLM-4.6 default (OpenAI / Anthropic interchangeable), the Doc's RAG core — hybrid retrieval BM25 + vector embeddings (fastembed) → LLM → source citation.",
             },
             {
               label: "Quality",

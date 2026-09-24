@@ -59,8 +59,8 @@ export const personal: PersonalProps = {
           href: "ai-data-pilot",
           tagline: "Мультиагентная платформа: от вопроса на естественном языке до готового аналитического результата.",
           paragraphs: [
-            "**Олег — data agent:** Natural Language → Text-to-SQL → Tool Calling → Analytics → Answer.",
-            "**Ксюша — RAG-агент:** Hybrid Search → Documents → Answer + Citations. Критические вычисления — детерминированный Python, не LLM.",
+            "**Атлас — data agent:** Natural Language → Text-to-SQL → Tool Calling → Analytics → Answer.",
+            "**Док — RAG-агент:** Hybrid Search → Documents → Answer + Citations. Критические вычисления — детерминированный Python, не LLM.",
           ],
           result:
             "Внутреннее использование в МТС (~15 аналитиков, ~80 сценариев/неделю). Подготовка отчётности 2 часа → 2 минуты, ~85% нормализованного SQL, 174 теста.",

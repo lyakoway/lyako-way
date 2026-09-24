@@ -592,7 +592,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         {
           title: "Анализ загруженных Excel-выгрузок",
           detail:
-            "Файл с данными перетаскивается в окно — и по нему можно задавать вопросы: Олег строит SQL по автосхеме, Ксюша ищет по содержимому, JOIN между файлами работает из коробки.",
+            "Файл с данными перетаскивается в окно — и по нему можно задавать вопросы: Атлас строит SQL по автосхеме, Док ищет по содержимому, JOIN между файлами работает из коробки.",
         },
         {
           title: "Единая точка входа к разнородным БД",
@@ -618,7 +618,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
           nodes: [
             {
               label: "Агент-роутер",
-              note: "данные → Олег, документация → Ксюша",
+              note: "данные → Атлас, документация → Док",
               accent: true,
             },
             {
@@ -633,7 +633,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
           ],
         },
         {
-          title: "Олег — SQL-агент",
+          title: "Атлас — SQL-агент",
           nodes: [
             {
               label: "Agent Loop (ReAct)",
@@ -656,7 +656,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
           ],
         },
         {
-          title: "Ксюша — RAG",
+          title: "Док — RAG",
           nodes: [
             { label: "Гибрид BM25 + vector", note: "fastembed, 50+ языков" },
             {
@@ -708,10 +708,10 @@ export const propsPortfolioList: PortfolioListProps[] = [
       diagramNote:
         "Сверху вниз: вопрос → двойная маршрутизация (агент + источник) → пошаговое выполнение с trace → ответ с цитатами и графиком. Провайдеры LLM взаимозаменяемы, demo-режим работает без ключей на детерминированных скриптах.",
       pipelinesTitle: "Два специализированных агента",
-      routerLine: "Авто-роутер → Олег / Ксюша",
+      routerLine: "Авто-роутер → Атлас / Док",
       pipelines: [
         {
-          title: "Олег — Data Agent",
+          title: "Атлас — аналитик данных",
           steps: [
             "Natural Language",
             "Text-to-SQL",
@@ -722,7 +722,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
           ],
         },
         {
-          title: "Ксюша — Knowledge Agent",
+          title: "Док — RAG-агент",
           steps: [
             "Question",
             "BM25 + Vector Search",
@@ -750,14 +750,14 @@ export const propsPortfolioList: PortfolioListProps[] = [
           title: "03 — Specialized agents over universal prompts",
           check: "Роутинг выбирает нужного агента и источник данных.",
           result:
-            "Олег — SQL, Ксюша — документы. Двухуровневый роутер, решение видно в trace.",
+            "Атлас — SQL, Док — документы. Двухуровневый роутер, решение видно в trace.",
         },
         {
           title: "04 — Hybrid retrieval",
           check:
             "BM25 + векторный поиск закрывают точные термины, семантику и мультиязычные запросы.",
           result:
-            "Только Ксюша. Русский стемминг в BM25. Ablation поиска — в кейсе RAG Chat.",
+            "Только Док. Русский стемминг в BM25. Ablation поиска — в кейсе RAG Chat.",
         },
         {
           title: "05 — Transparent execution",
@@ -964,7 +964,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
             {
               cells: [
                 "Агенты",
-                "Олег + Ксюша + двухуровневый роутер",
+                "Атлас + Док + двухуровневый роутер",
                 "Оставили: один универсальный промпт размывал роль, решение роутера видно в trace",
               ],
               highlight: true,

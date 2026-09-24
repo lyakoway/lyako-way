@@ -541,7 +541,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
     ],
     github: "https://github.com/lyakoway/ai-data-pilot",
     portfolioText:
-      "The user asks a question in natural language → the system picks the agent and data source → generates and executes SQL → repairs it if needed → runs deterministic analytics → returns a table, a chart and an explanation of the result.\nUsers watch agents work step-by-step in real time (SSE execution trace) with self-correction: if SQL fails, the agent rewrites the query itself.\nData sources: PostgreSQL, ClickHouse, uploaded CSV/Excel/PDF/Word/TXT/MD with auto-schema and cross-file JOINs, plus a virtual 'All uploads' source.\nEvery figure is computed by a deterministic Python layer — the LLM only writes prose. The Knowledge Agent's search is a hybrid of BM25 + vector embeddings (fastembed, 50+ languages).",
+      "The user asks a question in natural language → the system picks the agent and data source → generates and executes SQL → repairs it if needed → runs deterministic analytics → returns a table, a chart and an explanation of the result.\nUsers watch agents work step-by-step in real time (SSE execution trace) with self-correction: if SQL fails, the agent rewrites the query itself.\nData sources: PostgreSQL, ClickHouse, uploaded CSV/Excel/PDF/Word/TXT/MD with auto-schema and cross-file JOINs, plus a virtual 'All uploads' source.\nEvery figure is computed by a deterministic Python layer — the LLM only writes prose. The Doc's search is a hybrid of BM25 + vector embeddings (fastembed, 50+ languages).",
     descCaptions: ["Transparency", "Data sources", "Trust in the numbers"],
     deployCaption: "Validation & deployment",
     deployLine:
@@ -586,7 +586,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         {
           title: "Analyzing uploaded Excel exports",
           detail:
-            "Drag a data file into the window and ask questions about it: the Data Agent builds SQL over the auto-generated schema, the Knowledge Agent searches the content, cross-file JOINs work out of the box.",
+            "Drag a data file into the window and ask questions about it: the Atlas builds SQL over the auto-generated schema, the Doc searches the content, cross-file JOINs work out of the box.",
         },
         {
           title: "A single entry point to heterogeneous databases",
@@ -607,13 +607,13 @@ export const propsPortfolioList: PortfolioListProps[] = [
         {
           title: "Routing (two levels)",
           nodes: [
-            { label: "Agent router", note: "data → Data Agent, docs → Knowledge Agent", accent: true },
+            { label: "Agent router", note: "data → Atlas, docs → Doc", accent: true },
             { label: "Source router", note: "question → the right DB (LLM + heuristic)", accent: true },
             { label: "Manual override", note: "checkboxes and the source selector" },
           ],
         },
         {
-          title: "Data Agent — SQL",
+          title: "Atlas — SQL agent",
           nodes: [
             { label: "Agent Loop (ReAct)", note: "prompt-based tool calling, up to 6 steps" },
             { label: "Tools", note: "database_query · calculate · analyze · chart · finish" },
@@ -622,7 +622,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
           ],
         },
         {
-          title: "Knowledge Agent — RAG",
+          title: "Doc — RAG",
           nodes: [
             { label: "Hybrid BM25 + vector", note: "fastembed, 50+ languages" },
             { label: "Russian stemming", note: "IDF weighting, fallback chunks" },
@@ -650,10 +650,10 @@ export const propsPortfolioList: PortfolioListProps[] = [
       diagramNote:
         "Top to bottom: a question → dual routing (agent + source) → step-by-step execution with trace → an answer with citations and a chart. LLM providers are interchangeable, and the demo mode runs without keys on deterministic scripts.",
       pipelinesTitle: "Two specialized agents",
-      routerLine: "Auto-router → Data Agent / Knowledge Agent",
+      routerLine: "Auto-router → Atlas / Doc",
       pipelines: [
         {
-          title: "Data Agent",
+          title: "Atlas — Data analyst",
           steps: [
             "Natural Language",
             "Text-to-SQL",
@@ -664,7 +664,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
           ],
         },
         {
-          title: "Knowledge Agent",
+          title: "Doc — RAG agent",
           steps: [
             "Question",
             "BM25 + Vector Search",
@@ -692,13 +692,13 @@ export const propsPortfolioList: PortfolioListProps[] = [
           title: "03 — Specialized agents over universal prompts",
           check: "Routing selects the right agent and data source.",
           result:
-            "Data Agent for SQL, Knowledge Agent for docs. Dual router, the decision is visible in the trace.",
+            "Atlas for SQL, Doc for docs. Dual router, the decision is visible in the trace.",
         },
         {
           title: "04 — Hybrid retrieval",
           check: "BM25 + vector search handles exact terms, semantics and multilingual queries.",
           result:
-            "Knowledge Agent only. Russian stemming on BM25. The retrieval ablation lives on the RAG Chat case.",
+            "Doc only. Russian stemming on BM25. The retrieval ablation lives on the RAG Chat case.",
         },
         {
           title: "05 — Transparent execution",
@@ -724,7 +724,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
             { cells: ["Analytics layer", "16", "trends, z-score threshold, top-N, RU/EN highlights"] },
             { cells: ["Sources (CSV/Excel/PG/CH)", "27", "parsers, introspection, name dedup, password masking"] },
             { cells: ["Routers (agent + source)", "26", "heuristic, LLM fallback, honest errors"] },
-            { cells: ["Knowledge Agent RAG + app.db", "20", "steps, sources, citations, feedback stats"] },
+            { cells: ["Doc RAG + app.db", "20", "steps, sources, citations, feedback stats"] },
             { cells: ["Parameterized scenarios", "10", "substitution, defaults, migration"] },
             { cells: ["Other (app_db, export)", "22", "CRUD, feedback, DB isolation"] },
             { cells: ["Retrieval quality + analytics contracts", "13", "Recall@1/5, MRR (BM25/Vector/Hybrid), numeric golden contracts"] },
@@ -803,7 +803,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
             {
               cells: [
                 "Agents",
-                "Data Agent + Knowledge Agent + dual router",
+                "Atlas + Doc + dual router",
                 "Kept: one universal prompt blurred the role, the routing decision is in the trace",
               ],
               highlight: true,

@@ -10,7 +10,12 @@ import {
   CONTACT_LINKEDIN,
   CONTACT_MESSENGERS,
 } from "src/common/constants/contacts";
-import { MailIcon, MESSENGER_ICON, PROFILE_ICON } from "src/common/icon/socialIcons";
+import {
+  LinkedInIconOutline,
+  MailIcon,
+  MESSENGER_ICON,
+  PROFILE_ICON,
+} from "src/common/icon/socialIcons";
 import { trackEvent } from "src/common/utils/trackAnalytics";
 import { usePressAnimation } from "src/common/lib/usePressAnimation";
 import { AnalyticsEvent } from "src/common/constants/analytics";
@@ -138,7 +143,7 @@ const PAGE_CONTACTS: {
   {
     ...CONTACT_LINKEDIN,
     channel: "linkedin",
-    icon: PROFILE_ICON.LinkedIn,
+    icon: <LinkedInIconOutline />,
     external: true,
   },
 ].filter(Boolean) as {

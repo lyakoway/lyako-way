@@ -329,7 +329,7 @@ export interface AiEngineeringProps {
   };
   // Пайплайны вертикальными цепочками шагов (агенты / RAG)
   pipelinesTitle?: string;
-  // Строка над цепочками («Авто-роутер → Олег / Ксюша»)
+  // Строка над цепочками («Авто-роутер → Атлас / Док»)
   routerLine?: string;
   pipelines?: { title: string; steps: string[] }[];
   // Честное разграничение: автотесты (software testing) vs AI evaluation

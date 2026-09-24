@@ -86,7 +86,7 @@ export const propsPortfolioListBlog: PortfolioListBlogProps[] = [
     body: [
       "A prompt is how you talk to the model: who it is, what it knows, how it should answer, what it must not do. The clearer that is, the calmer the output. It is still only the interface — not the product.",
       "Showing an example and asking it to think step by step really does help — until you change the model. Then you need questions you did not tune on. I keep prompt versions and run them on a held-out set. Without that, “we improved the prompt” is the same move as swapping a model because it felt nicer.",
-      "I also try not to hide routing inside a longer system prompt. In Data Pilot a small router picks who works: the Data Agent for SQL, the Knowledge Agent for documents. You can see that choice in the live trace. One giant prompt that pretends to do both is faster to write and slower to debug.",
+      "I also try not to hide routing inside a longer system prompt. In Data Pilot a small router picks who works: the Atlas for SQL, the Doc for documents. You can see that choice in the live trace. One giant prompt that pretends to do both is faster to write and slower to debug.",
       "If the user needs numbers, I do not ask the model to add them up. Trends, percentages and “top N” run in Python. Empty input and messy data belong in the test set — not in a Slack screenshot after launch.",
     ],
   },
