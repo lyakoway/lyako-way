@@ -81,7 +81,7 @@ export const resumeCv: ResumeCvProps = {
             },
             {
               label: "Архитектура",
-              text: "Python / FastAPI → SQLAlchemy → Agent Loop (ReAct) → Tool Calling → Text-to-SQL → SQL guard → PostgreSQL / ClickHouse → аналитический слой → SSE → React / TypeScript, GLM-4.6 по умолчанию (OpenAI / Anthropic взаимозаменяемы), RAG-ядро Ксюши — гибридный поиск BM25 + векторные эмбеддинги (fastembed) → LLM → цитирование источников.",
+              text: "Python / FastAPI → SQLAlchemy → Agent Loop (ReAct) → Tool Calling → Text-to-SQL → SQL guard → PostgreSQL / ClickHouse → аналитический слой → SSE → React / TypeScript, GLM-4.6 по умолчанию (OpenAI / Anthropic взаимозаменяемы), RAG-ядро Дока — гибридный поиск BM25 + векторные эмбеддинги (fastembed) → LLM → цитирование источников.",
             },
             {
               label: "Качество",
