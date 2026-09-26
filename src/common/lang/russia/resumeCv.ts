@@ -19,6 +19,7 @@ export const resumeCv: ResumeCvProps = {
     "AI / LLM-инженер с 7+ годами в разработке ПО, из них 2+ года — production LLM-системы в МТС Web Services (MWS AI) — AI-подразделении МТС, одного из крупнейших телеком-операторов России (~80 млн+ абонентов). Вывел в production два внутренних продукта: RAG-ассистент для документов (~2 000 документов, held-out Recall@1 53% dense-only → 87% hybrid) и мультиагентную аналитическую платформу (~85% нормализованной точности SQL), сократившую подготовку отчётности с 2 часов до 2 минут.",
     "Продакшн развёрнут внутри МТС (~12 команд, ~200 RAG-вопросов/день). Публичные GitHub-демо — самостоятельные личные проекты того же класса задач, не исходный код МТС. Продовые данные под NDA. Для RAG в production — GLM-5.3-flash (TTFT ~2,5–3 с, стоимость vs GPT/Claude). OpenAI, Anthropic и Ollama взаимозаменяемы.",
     "Веду путь от прототипа до production: Python / FastAPI, гибридный поиск, held-out evaluation, React / Next.js, Docker / Kubernetes / CI/CD.",
+    "Открыт к удалённой работе в роли AI / LLM Engineer и к релокации.",
   ],
   highlightsTitle: "В цифрах",
   highlights: [
@@ -94,11 +95,11 @@ export const resumeCv: ResumeCvProps = {
         {
           title: "Основные задачи",
           items: [
-            "Проектировал и выводил в production AI-агентов — tool calling, оркестрация, обработка ошибок и восстановление после сбоев.",
+            "Проектировал и выводил в production AI-агентов — tool calling, оркестрация, context engineering, обработка ошибок и восстановление после сбоев.",
             "Строил и измерял RAG-пайплайны — гибрид BM25 + векторов, цитирование источников. Отклонил более медленный реранкер после проверки на held-out наборе.",
-            "Формировал held-out evaluation-наборы — запросы не использовались для настройки промптов и retrieval — для регрессии поиска, промптов и моделей.",
+            "Формировал held-out evaluation-наборы — offline test suites и LLM-as-a-judge скоринг — для регрессии поиска, промптов и моделей.",
             "Реализовал Text-to-SQL с SQL-guard и самокоррекцией запросов.",
-            "Вёл сервисы AI-платформы end-to-end — backend (Python / FastAPI), frontend (React / Next.js), инфраструктура (Docker / Kubernetes / CI/CD).",
+            "Вёл сервисы AI-платформы end-to-end — backend (Python / FastAPI), frontend (React / Next.js / TypeScript), инфраструктура (Docker / Kubernetes / CI/CD).",
           ],
         },
       ],

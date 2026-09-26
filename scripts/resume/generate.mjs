@@ -40,6 +40,12 @@ const content = {
     },
     contacts: {
       email: { label: "Email", value: "lyakoway@gmail.com", icon: "mail" },
+      telegram: {
+        label: "Telegram",
+        value: "t.me/amazurenk",
+        href: "https://t.me/amazurenk",
+        icon: "telegram",
+      },
       github: {
         label: "GitHub",
         value: "github.com/lyakoway",
@@ -69,6 +75,7 @@ const content = {
       "**AI / LLM-инженер** с 7+ годами в разработке ПО, из них **2+ года — production LLM-системы** в МТС Web Services (MWS AI) — AI-подразделении МТС, одного из крупнейших телеком-операторов России (~80 млн+ абонентов). Вывел в production два внутренних продукта: RAG-ассистент для документов (**~2 000 документов, held-out Recall@1 53% dense-only → 87% hybrid**) и мультиагентную аналитическую платформу (**~85% нормализованной точности SQL**), сократившую подготовку отчётности **с 2 часов до 2 минут.**",
       "**Продакшн развёрнут внутри МТС (~12 команд, ~200 RAG-вопросов/день). Публичные GitHub-демо — самостоятельные личные проекты того же класса задач, не исходный код МТС. Продовые данные под NDA.** Для RAG в production — **GLM-5.3-flash** (TTFT ~2,5–3 с, стоимость vs GPT/Claude). OpenAI, Anthropic и Ollama взаимозаменяемы.",
       "Веду путь **от прототипа до production:** Python / FastAPI, гибридный поиск, held-out evaluation, React / Next.js, Docker / Kubernetes / CI/CD.",
+      "Открыт к удалённой работе в роли AI / LLM Engineer и к релокации.",
     ],
     siteLink: {
       value: "lyakoway.vercel.app",
@@ -111,11 +118,11 @@ const content = {
           },
         ],
         tasks: [
-          "Проектировал и выводил в production AI-агентов — tool calling, оркестрация, обработка ошибок и восстановление после сбоев.",
+          "Проектировал и выводил в production AI-агентов — tool calling, оркестрация, context engineering, обработка ошибок и восстановление после сбоев.",
           "Строил и измерял RAG-пайплайны — гибрид BM25 + векторов, цитирование источников. Отклонил более медленный реранкер после проверки на held-out наборе.",
-          "Формировал held-out evaluation-наборы — запросы не использовались для настройки промптов и retrieval — для регрессии поиска, промптов и моделей.",
+          "Формировал held-out evaluation-наборы — offline test suites и LLM-as-a-judge скоринг — для регрессии поиска, промптов и моделей.",
           "Реализовал Text-to-SQL с SQL-guard и самокоррекцией запросов.",
-          "Вёл сервисы AI-платформы end-to-end — backend (Python / FastAPI), frontend (React / Next.js), инфраструктура (Docker / Kubernetes / CI/CD).",
+          "Вёл сервисы AI-платформы end-to-end — backend (Python / FastAPI), frontend (React / Next.js / TypeScript), инфраструктура (Docker / Kubernetes / CI/CD).",
         ],
         results: [
           {
@@ -199,6 +206,12 @@ const content = {
     },
     contacts: {
       email: { label: "Email", value: "lyakoway@gmail.com", icon: "mail" },
+      telegram: {
+        label: "Telegram",
+        value: "t.me/amazurenk",
+        href: "https://t.me/amazurenk",
+        icon: "telegram",
+      },
       github: {
         label: "GitHub",
         value: "github.com/lyakoway",
@@ -228,6 +241,7 @@ const content = {
       "**AI / LLM engineer** with 7+ years in software engineering, including **2+ years building production LLM systems** at MTS Web Services (MWS AI) — the AI division of MTS, one of Russia's largest telecom operators (~80M+ subscribers). Shipped two internal products end-to-end: a document RAG assistant (**~2,000 docs, held-out Recall@1 53% dense-only → 87% hybrid**) and a multi-agent analytics platform (**~85% normalized SQL result correctness**) that **cut report preparation from 2 hours to 2 minutes.**",
       "**Internal production at MTS (~12 teams, ~200 RAG questions/day). Public GitHub demos are independently built personal projects of the same problem class — not MTS source code. Production data stays under NDA.** RAG production default is **GLM-5.3-flash** (TTFT ~2.5–3 s, cost vs GPT/Claude). OpenAI, Anthropic and Ollama are interchangeable.",
       "**Own the path from prototype to production:** Python / FastAPI, hybrid retrieval, held-out evaluation, React / Next.js, Docker / Kubernetes / CI/CD.",
+      "Open to remote AI / LLM Engineer roles and relocation.",
     ],
     siteLink: {
       value: "lyakoway.vercel.app",
@@ -270,11 +284,11 @@ const content = {
           },
         ],
         tasks: [
-          "Designed and shipped production AI agents — tool calling, orchestration, error handling and recovery.",
+          "Designed and shipped production AI agents — tool calling, orchestration, context engineering, error handling and recovery.",
           "Built and measured RAG pipelines — hybrid BM25 + vector search, source citations. Rejected a slower reranker after testing on the held-out set.",
-          "Built held-out evaluation suites — queries unused for prompt/retrieval tuning — for regression of retrieval, prompts and models.",
+          "Built held-out evaluation suites — offline test suites and LLM-as-a-judge scoring — for regression of retrieval, prompts and models.",
           "Implemented Text-to-SQL with SQL guardrails and self-correction.",
-          "Owned AI platform services end-to-end — backend (Python / FastAPI), frontend (React / Next.js), infrastructure (Docker / Kubernetes / CI/CD).",
+          "Owned AI platform services end-to-end — backend (Python / FastAPI), frontend (React / Next.js / TypeScript), infrastructure (Docker / Kubernetes / CI/CD).",
         ],
         results: [
           {
@@ -435,6 +449,8 @@ const contactIcons = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>',
   linkedin:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>',
+  telegram:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
   globe:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
   languages:
