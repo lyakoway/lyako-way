@@ -6,7 +6,8 @@
 export const ROUTE_BY_VALUE: Record<string, string> = {
   "": "/",
   person: "/profile",
-  resume: "/cv",
+  // resume: "/cv" — страница /cv временно убрана из навбара (по прямой ссылке
+  // открывается); вернуть пункт меню — раскомментировать.
   portfolio: "/portfolio",
   blog: "/blog",
   contacts: "/contacts",
