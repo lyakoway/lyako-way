@@ -22,7 +22,7 @@ export const personal: PersonalProps = {
     hero: {
       role: "AI / LLM Engineer",
       tagline:
-        "В МТС вывожу в production RAG и Text-to-SQL-агентов — пайплайн выбираю по held-out оценке, а не по популярной статье.",
+        "Вывожу в production RAG и Text-to-SQL-агентов во внутреннем контуре компании — пайплайн выбираю по held-out оценке, а не по популярной статье.",
     },
     stats: [
       { value: "2 часа → 2 минуты", label: "Подготовка отчётности" },
@@ -32,13 +32,13 @@ export const personal: PersonalProps = {
     about: {
       title: "Обо мне",
       items: [
-        "**AI / LLM-инженер** с 7+ годами в разработке ПО, из них **2+ года — production LLM-системы** в **МТС Web Services (MWS AI)** — AI-подразделении МТС (~80 млн+ абонентов). Фокус — RAG, AI-агенты и Text-to-SQL.",
+        "**AI / LLM-инженер** с 7+ годами в разработке ПО, из них **2+ года — production LLM-системы** в **AI-подразделении крупной компании**. Фокус — RAG, AI-агенты и Text-to-SQL.",
         "**Веду путь от прототипа до production:** Python / FastAPI, held-out evaluation, React / Next.js, Docker / Kubernetes / CI/CD.",
       ],
     },
     products: {
       title: "AI-продукты",
-      note: "Публичные GitHub-демо — самостоятельные личные проекты того же класса задач, не исходный код МТС. Продовые данные под NDA.",
+      note: "Публичные GitHub-демо — самостоятельные личные проекты того же класса задач, не код компании. Продовые данные под NDA.",
       items: [
         {
           name: "RAG Chat",
@@ -48,7 +48,7 @@ export const personal: PersonalProps = {
             "**Архитектура:** гибрид BM25 + векторный поиск → RRF → LLM, плюс AI Agent с собственным Tool Loop на FastAPI.",
           ],
           result:
-            "Внутреннее использование в МТС (~2 000 документов, ~12 команд, ~200 вопросов/день). Held-out Recall@1 53% dense-only → 87% hybrid.",
+            "Внутреннее использование в компании (~2 000 документов, ~12 команд, ~200 вопросов/день). Held-out Recall@1 53% dense-only → 87% hybrid.",
           stack: {
             label: "Стек",
             items: ["Python", "FastAPI", "RAG", "ChromaDB", "fastembed", "BM25", "RRF", "React", "TypeScript", "Vite"],
@@ -63,7 +63,7 @@ export const personal: PersonalProps = {
             "**Док — RAG-агент:** Hybrid Search → Documents → Answer + Citations. Критические вычисления — детерминированный Python, не LLM.",
           ],
           result:
-            "Внутреннее использование в МТС (~15 аналитиков, ~80 сценариев/неделю). Подготовка отчётности 2 часа → 2 минуты, ~85% нормализованного SQL, 174 теста.",
+            "Внутреннее использование в компании (~15 аналитиков, ~80 сценариев/неделю). Подготовка отчётности 2 часа → 2 минуты, ~85% нормализованного SQL, 174 теста.",
           stack: {
             label: "Стек",
             items: ["Python", "FastAPI", "ReAct", "Tool Calling", "Text-to-SQL", "RAG", "PostgreSQL", "ClickHouse", "React", "TypeScript"],

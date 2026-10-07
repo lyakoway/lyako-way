@@ -6,7 +6,7 @@ export const portfolio: PortfolioProps = {
   portfolioNameList: "Portfolio",
   portfolioTextTitle: "Welcome to the portfolio!",
   portfolioText:
-    "The portfolio shows production-oriented AI systems I designed and built end-to-end — RAG, AI agents, Text-to-SQL and evaluation.\nPublic demos are independently built personal projects of the same problem class as internal MTS systems — not MTS source code.\nEach case lists the problem, architecture, stack and measured results.",
+    "The portfolio shows production-oriented AI systems I designed and built end-to-end — RAG, AI agents, Text-to-SQL and evaluation.\nPublic demos are independently built personal projects of the same problem class as internal systems at my employer — not their source code.\nEach case lists the problem, architecture, stack and measured results.",
   all: "All",
   filter: "Project filter",
   wip: "In progress",
@@ -18,7 +18,7 @@ export const portfolio: PortfolioProps = {
     chips: "RAG · AI Agents · Text-to-SQL · Evaluation",
   },
   intro:
-    "Public GitHub demos are independently built personal projects of the same problem class — not MTS source code. Production data stays under NDA.",
+    "Public GitHub demos are independently built personal projects of the same problem class — not my employer's source code. Production data stays under NDA.",
   numbersTitle: "AI engineering in numbers",
   stats: [
     {
@@ -84,23 +84,22 @@ export const propsPortfolioList: PortfolioListProps[] = [
     direction: "RAG & knowledge",
     cardDescription:
       "An AI system for searching and working with PDF, Word and Excel — answers grounded in source citations.",
-    cardMetrics: ["MTS internal prod · test corpus on site", "87% Recall@1 · held-out"],
     tagline:
-      "Document Q&A with source citations. Internal MTS production. This page is a personal demo on a public test corpus — not MTS code.",
+      "Document Q&A with source citations. Internal production. This page is a personal demo on a public test corpus — not my employer's code.",
     keyResultsTitle: "Scale and evaluation",
     keyResultsColumns: 3,
     keyResults: [
-      { value: "~2,000", label: "documents · MTS production" },
+      { value: "~2,000", label: "documents · internal production" },
       { value: "~12", label: "teams" },
       { value: "~200", label: "questions / day" },
       { value: "87%", label: "Recall@1 · held-out (~180)" },
-      { value: "~20k", label: "chunks · MTS production" },
+      { value: "~20k", label: "chunks · internal production" },
       { value: "63", label: "pytest tests" },
     ],
     keyResultsNote:
-      "Scale is MTS production. Demo, latency and judge scores on this page use a public pack (6 files → 12 chunks) — not MTS source or production documents.",
+      "Scale is internal production. Demo, latency and judge scores on this page use a public pack (6 files → 12 chunks) — not my employer's source or production documents.",
     keyResultsLimitation:
-      "Production corpus stays at MTS (NDA) and is not published.",
+      "Production corpus stays with my employer (NDA) and is not published.",
     technologies: [
       "Python",
       "FastAPI",
@@ -126,7 +125,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
       useCasesTitle: "What the project is for",
       useCasesListTitle: "Several scenarios where it already works",
       useCasesIntro:
-        "Knowledge is locked inside PDF, Word and Excel files, and people spend hours digging through them. The live demo and latency on this page use a public test pack (6 files), not the MTS production corpus.",
+        "Knowledge is locked inside PDF, Word and Excel files, and people spend hours digging through them. The live demo and latency on this page use a public test pack (6 files), not the production corpus.",
       useCases: [
         {
           title: "Company knowledge base",
@@ -382,7 +381,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
               cells: [
                 "Held-out retrieval",
                 "Recall@1 87.2% · Recall@3 97.9%",
-                "Supporting number on the public pack — not MTS production quality. Mixed-language still open",
+                "Supporting number on the public pack — not internal production quality. Mixed-language still open",
               ],
             },
             {
@@ -408,7 +407,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         title: "Production & reliability",
         items: [
           {
-            title: "MTS production",
+            title: "Internal production",
             text: "Scale is in the numbers above. Latency and judge scores on this page are from the public test pack, not the NDA corpus.",
           },
           {
@@ -479,7 +478,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         "Default GLM-5.3-flash",
       ],
       conclusion:
-        "The result is three measured decisions — not the chatbot.\nKeep hybrid (+34 p.p. vs dense on RU/EN twins). Reject the reranker (−45 p.p., +~3 s). Default GLM-5.3-flash (previous generation sits at 25–50 s TTFT).\n87% Recall@1 and 5.0/5 are supporting scores on a public pack, not MTS production quality.",
+        "The result is three measured decisions — not the chatbot.\nKeep hybrid (+34 p.p. vs dense on RU/EN twins). Reject the reranker (−45 p.p., +~3 s). Default GLM-5.3-flash (previous generation sits at 25–50 s TTFT).\n87% Recall@1 and 5.0/5 are supporting scores on a public pack, not internal production quality.",
       footnote:
         "All numbers are reproducible: see backend/scripts/evaluate.py in the project repo.",
     },
@@ -503,25 +502,21 @@ export const propsPortfolioList: PortfolioListProps[] = [
     direction: "AI agents",
     cardDescription:
       "A multi-agent analytics platform that turns a natural-language question into SQL, data analysis and a ready analytical result.",
-    cardMetrics: [
-      "MTS internal prod · test data on site",
-      "~85% normalized SQL · 2h → 2min",
-    ],
     tagline:
-      "Natural-language analytics: SQL, a chart and an explanation. Internal MTS production. This page is a personal demo on test data — not MTS code.",
+      "Natural-language analytics: SQL, a chart and an explanation. Internal production. This page is a personal demo on test data — not my employer's code.",
     keyResultsTitle: "Scale and validation",
     keyResults: [
-      { value: "~15", label: "analysts · MTS internal" },
+      { value: "~15", label: "analysts · internal production" },
       { value: "~80", label: "scenarios / week" },
       { value: "~85%", label: "normalized SQL · held-out" },
-      { value: "2h→2min", label: "report prep · MTS" },
+      { value: "2h→2min", label: "report prep · production" },
       { value: "174", label: "pytest tests" },
       { value: "Python", label: "counts · LLM writes prose" },
     ],
     keyResultsNote:
-      "Scale is MTS production. Demo and SQL eval on this page use a test dataset (RideGo ~21k rides) — not MTS source or production databases.",
+      "Scale is internal production. Demo and SQL eval on this page use a test dataset (RideGo ~21k rides) — not my employer's source or production databases.",
     keyResultsLimitation:
-      "Production databases stay at MTS (NDA). Headline SQL quality is held-out normalized result correctness (~85%), not strict exact-match.",
+      "Production databases stay with my employer (NDA). Headline SQL quality is held-out normalized result correctness (~85%), not strict exact-match.",
     technologies: [
       "Python",
       "FastAPI",
@@ -571,7 +566,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
       useCasesTitle: "What the project is for",
       useCasesListTitle: "Scenarios where this already works",
       useCasesIntro:
-        "Data lives in databases and Excel, and getting a number usually means an analyst ticket. SQL quality and latency on this page are from a test dataset, not MTS production databases.",
+        "Data lives in databases and Excel, and getting a number usually means an analyst ticket. SQL quality and latency on this page are from a test dataset, not production databases.",
       useCases: [
         {
           title: "Self-service analytics for business",
@@ -632,7 +627,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         {
           title: "Data sources",
           nodes: [
-            { label: "RideGo (SQLite)", note: "test domain only, ~21k rides — not MTS production data" },
+            { label: "RideGo (SQLite)", note: "test domain only, ~21k rides — not production data" },
             { label: "PostgreSQL · ClickHouse", note: "schema introspection, dialect prompts" },
             { label: "CSV / Excel", note: "SQL table + text chunks from one upload" },
             { label: "'All uploads'", note: "virtual source, cross-file JOINs" },
@@ -751,7 +746,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
             },
           ],
           footnote:
-            "GLM-4.6 held-out SQL eval on the public test pack, not MTS production databases. Headline quality is normalized result correctness (~85%): same numbers after ignoring column aliases, row order and number format. Strict string exact-match is not a headline. ~98% only means the query executed.",
+            "GLM-4.6 held-out SQL eval on the public test pack, not production databases. Headline quality is normalized result correctness (~85%): same numbers after ignoring column aliases, row order and number format. Strict string exact-match is not a headline. ~98% only means the query executed.",
         },
         {
           title: "Latency measurements — medians of 3 runs per model",
@@ -819,7 +814,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
               cells: [
                 "SQL quality",
                 "~85% normalized · ~98% executed",
-                "Supporting, public test pack — not MTS production. Execution ≠ correctness",
+                "Supporting, public test pack — not production. Execution ≠ correctness",
               ],
             },
             {
@@ -898,7 +893,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         title: "Production & reliability",
         items: [
           {
-            title: "MTS production",
+            title: "Internal production",
             text: "Scale is in the numbers above. SQL eval and latency on this page are from the RideGo test pack, not production databases.",
           },
           {
@@ -930,7 +925,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         "Two agents, not one prompt",
       ],
       conclusion:
-        "The result is three measured decisions — not the chatbot.\nPython computes business numbers, the LLM writes prose. A failed SQL is guarded, rewritten twice, then an honest error — never a silent fake. Two specialized agents plus a dual router beat one universal prompt.\n~85% normalized SQL and 174 tests are supporting scores on a public pack. ~98% only means the query ran. 2h → 2min is MTS production, not the demo.",
+        "The result is three measured decisions — not the chatbot.\nPython computes business numbers, the LLM writes prose. A failed SQL is guarded, rewritten twice, then an honest error — never a silent fake. Two specialized agents plus a dual router beat one universal prompt.\n~85% normalized SQL and 174 tests are supporting scores on a public pack. ~98% only means the query ran. 2h → 2min is production, not the demo.",
       footnote:
         "Tests are reproducible: cd backend && pytest — isolated temp DBs, fake providers, no API keys.",
     },

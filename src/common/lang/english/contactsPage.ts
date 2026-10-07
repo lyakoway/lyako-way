@@ -48,17 +48,17 @@ export const contactsPage: ContactsPageProps = {
     {
       value: "2h → 2min",
       label: "report prep",
-      note: "MTS production · ~15 analysts · ~80 scenarios/week",
+      note: "Internal production · ~15 analysts · ~80 scenarios/week",
     },
     {
       value: "87%",
       label: "Recall@1",
-      note: "MTS RAG · ~2,000 docs · ~12 teams · ~200 q/day",
+      note: "RAG assistant · ~2,000 docs · ~12 teams · ~200 q/day",
     },
     {
       value: "~85%",
       label: "normalized SQL",
-      note: "MTS Data Pilot · held-out · not exact-match",
+      note: "Data Pilot · held-out · not exact-match",
     },
     {
       value: "174",

@@ -22,7 +22,7 @@ export const personal: PersonalProps = {
     hero: {
       role: "AI / LLM Engineer",
       tagline:
-        "I ship production RAG and Text-to-SQL agents at MTS — the pipeline is chosen on a held-out eval, not from a popular paper.",
+        "I ship production RAG and Text-to-SQL agents inside a large company's internal perimeter — the pipeline is chosen on a held-out eval, not from a popular paper.",
     },
     stats: [
       { value: "2 hours → 2 minutes", label: "Report preparation" },
@@ -32,13 +32,13 @@ export const personal: PersonalProps = {
     about: {
       title: "About me",
       items: [
-        "**AI / LLM engineer** with 7+ years in software engineering, including **2+ years building production LLM systems** at **MTS Web Services (MWS AI)** — the AI division of MTS (~80M+ subscribers). Focus — RAG, AI agents and Text-to-SQL.",
+        "**AI / LLM engineer** with 7+ years in software engineering, including **2+ years building production LLM systems** in **the AI division of a large company**. Focus — RAG, AI agents and Text-to-SQL.",
         "**I own the path from prototype to production:** Python / FastAPI, held-out evaluation, React / Next.js, Docker / Kubernetes / CI/CD.",
       ],
     },
     products: {
       title: "AI products",
-      note: "Public GitHub demos are independently built personal projects of the same problem class — not MTS source code. Production data stays under NDA.",
+      note: "Public GitHub demos are independently built personal projects of the same problem class — not my employer's source code. Production data stays under NDA.",
       items: [
         {
           name: "RAG Chat",
@@ -48,7 +48,7 @@ export const personal: PersonalProps = {
             "**Architecture:** hybrid BM25 + vector search → RRF → LLM, plus an AI Agent with its own FastAPI tool loop.",
           ],
           result:
-            "Internal MTS usage (~2,000 docs, ~12 teams, ~200 questions/day). Held-out Recall@1 53% dense-only → 87% hybrid.",
+            "Internal usage (~2,000 docs, ~12 teams, ~200 questions/day). Held-out Recall@1 53% dense-only → 87% hybrid.",
           stack: {
             label: "Stack",
             items: ["Python", "FastAPI", "RAG", "ChromaDB", "fastembed", "BM25", "RRF", "React", "TypeScript", "Vite"],
@@ -63,7 +63,7 @@ export const personal: PersonalProps = {
             "**Doc — RAG agent:** Hybrid Search → Documents → Answer + Citations. Critical computations run in deterministic Python, not the LLM.",
           ],
           result:
-            "Internal MTS usage (~15 analysts, ~80 scenarios/week). Report prep 2 hours → 2 minutes, ~85% normalized SQL, 174 tests.",
+            "Internal usage (~15 analysts, ~80 scenarios/week). Report prep 2 hours → 2 minutes, ~85% normalized SQL, 174 tests.",
           stack: {
             label: "Stack",
             items: ["Python", "FastAPI", "ReAct", "Tool Calling", "Text-to-SQL", "RAG", "PostgreSQL", "ClickHouse", "React", "TypeScript"],

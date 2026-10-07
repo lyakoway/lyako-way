@@ -48,17 +48,17 @@ export const contactsPage: ContactsPageProps = {
     {
       value: "2ч → 2мин",
       label: "подготовка отчёта",
-      note: "Прод МТС · ~15 аналитиков · ~80 сценариев/неделю",
+      note: "Внутренний прод · ~15 аналитиков · ~80 сценариев/неделю",
     },
     {
       value: "87%",
       label: "Recall@1",
-      note: "МТС RAG · ~2 000 документов · ~12 команд · ~200 вопросов/день",
+      note: "RAG-ассистент · ~2 000 документов · ~12 команд · ~200 вопросов/день",
     },
     {
       value: "~85%",
       label: "нормализованный SQL",
-      note: "МТС Data Pilot · held-out · не exact-match",
+      note: "Data Pilot · held-out · не exact-match",
     },
     {
       value: "174",
