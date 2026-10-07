@@ -48,7 +48,7 @@ export const contactsPage: ContactsPageProps = {
     {
       value: "2h → 2min",
       label: "report prep",
-      note: "Internal production · ~15 analysts · ~80 scenarios/week",
+      note: "~15 analysts · ~80 scenarios/week",
     },
     {
       value: "87%",

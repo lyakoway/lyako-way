@@ -15,5 +15,5 @@ export const resume: ResumeProps = {
   education1: `2008–2012, Moscow State University of Civil Engineering, Institute of Fundamental Education, Mathematics (Bachelor).`,
   education2: `2012–2014, Moscow State University of Civil Engineering, Institute of Fundamental Education, Mathematics (Master).`,
   headerQuality: "Business and personal qualities:",
-  quality: `I measure before I optimize, ship end-to-end, and keep production data under NDA. Public GitHub demos are independently built personal projects of the same problem class — not my employer's source code.`,
+  quality: `I measure before I optimize, ship end-to-end.`,
 };

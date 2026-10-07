@@ -10,7 +10,7 @@ export const blog: BlogProps = {
   portfolioNameList: "Blog",
   portfolioTextTitle: "Welcome to the blog!",
   portfolioText:
-    "Short notes from shipping AI inside a company — what I kept, what I dropped, and why.",
+    "Short notes from shipping AI in production — what I kept, what I dropped, and why.",
   blogTitleTag: "Tags",
   all: "All",
   filter: "Notes filter",
@@ -43,7 +43,6 @@ export const propsPortfolioListBlog: PortfolioListBlogProps[] = [
       "I like to put the language model behind my own API. The screen talks to me, I talk to the vendor. Prompts, keys and logs live in one place — so I can switch GLM for OpenAI without touching the frontend.",
       "“It streams” is not enough. I want to see the steps, the errors, how long it took, and whether the person liked the answer. In the products I ship, that means a live trace, 👍/👎 saved in the database, and a clear status on every reply: all good, demo, partial, or error. If something fails, the user should see it — not a made-up result.",
       "The default model is a boring trade-off: quality, waiting time, cost. RAG Chat uses GLM-5.3-flash because the previous one, GLM-4.5-flash, took 25–50 seconds to start answering on the same pipeline. Data Pilot stays on GLM-4.6 because that is the model I evaluated SQL on. Faster and worse at SQL is not an upgrade.",
-      "Real production traffic and company data stay under NDA. What you see on GitHub are personal projects of the same kind — not my employer's source. There is also a demo mode without API keys, on scripts that always do the same thing. That split is part of shipping, not small print.",
     ],
   },
   {

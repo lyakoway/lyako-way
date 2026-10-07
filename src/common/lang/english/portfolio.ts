@@ -6,19 +6,17 @@ export const portfolio: PortfolioProps = {
   portfolioNameList: "Portfolio",
   portfolioTextTitle: "Welcome to the portfolio!",
   portfolioText:
-    "The portfolio shows production-oriented AI systems I designed and built end-to-end — RAG, AI agents, Text-to-SQL and evaluation.\nPublic demos are independently built personal projects of the same problem class as internal systems at my employer — not their source code.\nEach case lists the problem, architecture, stack and measured results.",
+    "The portfolio shows production-oriented AI systems I designed and built end-to-end — RAG, AI agents, Text-to-SQL and evaluation.\nEach case lists the problem, architecture, stack and measured results.",
   all: "All",
   filter: "Project filter",
   wip: "In progress",
   likeLabel: "Like",
   hero: {
     role: "AI / LLM engineering",
-    title:
-      "Two production systems: document RAG and multi-agent analytics. The pipeline is chosen on a held-out eval, not from a popular paper.",
+    title: "Two production systems: document RAG and multi-agent analytics.",
     chips: "RAG · AI Agents · Text-to-SQL · Evaluation",
   },
-  intro:
-    "Public GitHub demos are independently built personal projects of the same problem class — not my employer's source code. Production data stays under NDA.",
+  intro: "",
   numbersTitle: "AI engineering in numbers",
   stats: [
     {
@@ -62,7 +60,8 @@ export const portfolio: PortfolioProps = {
     },
     {
       title: "Evaluation",
-      items: "Held-out Golden Sets · Recall@K · LLM-as-a-Judge · Regression Testing",
+      items:
+        "Held-out Golden Sets · Recall@K · LLM-as-a-Judge · Regression Testing",
     },
   ],
   researchTitle: "Research & experiments",
@@ -85,21 +84,19 @@ export const propsPortfolioList: PortfolioListProps[] = [
     cardDescription:
       "An AI system for searching and working with PDF, Word and Excel — answers grounded in source citations.",
     tagline:
-      "Document Q&A with source citations. Internal production. This page is a personal demo on a public test corpus — not my employer's code.",
+      "Document Q&A with source citations. This page is a personal demo on a public test corpus.",
     keyResultsTitle: "Scale and evaluation",
     keyResultsColumns: 3,
     keyResults: [
-      { value: "~2,000", label: "documents · internal production" },
+      { value: "~2,000", label: "documents" },
       { value: "~12", label: "teams" },
       { value: "~200", label: "questions / day" },
       { value: "87%", label: "Recall@1 · held-out (~180)" },
-      { value: "~20k", label: "chunks · internal production" },
+      { value: "~20k", label: "chunks" },
       { value: "63", label: "pytest tests" },
     ],
     keyResultsNote:
-      "Scale is internal production. Demo, latency and judge scores on this page use a public pack (6 files → 12 chunks) — not my employer's source or production documents.",
-    keyResultsLimitation:
-      "Production corpus stays with my employer (NDA) and is not published.",
+      "Demo, latency and judge scores on this page use a public pack (6 files → 12 chunks).",
     technologies: [
       "Python",
       "FastAPI",
@@ -125,10 +122,10 @@ export const propsPortfolioList: PortfolioListProps[] = [
       useCasesTitle: "What the project is for",
       useCasesListTitle: "Several scenarios where it already works",
       useCasesIntro:
-        "Knowledge is locked inside PDF, Word and Excel files, and people spend hours digging through them. The live demo and latency on this page use a public test pack (6 files), not the production corpus.",
+        "Knowledge is locked inside PDF, Word and Excel files, and people spend hours digging through them. The live demo and latency on this page use a public test pack (6 files).",
       useCases: [
         {
-          title: "Company knowledge base",
+          title: "Team knowledge base",
           detail:
             "HR policies, regulations and handbooks: “how many vacation days”, “how is internet reimbursed” — an answer in seconds instead of digging through folders. This is exactly what the app's demo pack shows.",
         },
@@ -223,7 +220,8 @@ export const propsPortfolioList: PortfolioListProps[] = [
       principles: [
         {
           title: "01 — Metrics before code",
-          check: "Define quality, latency, cost and reliability before swapping models.",
+          check:
+            "Define quality, latency, cost and reliability before swapping models.",
           result:
             "Recall@1, TTFT, $/question and pytest coverage — measured on this page, not claimed.",
         },
@@ -235,13 +233,15 @@ export const propsPortfolioList: PortfolioListProps[] = [
         },
         {
           title: "03 — Data-driven architecture",
-          check: "Compare retrieval, models and pipeline config on the same eval set.",
+          check:
+            "Compare retrieval, models and pipeline config on the same eval set.",
           result:
             "GLM-5.3-flash is the production default: GLM-4.5-flash sits at 25–50 s TTFT on the same pipeline.",
         },
         {
           title: "04 — Observable AI systems",
-          check: "Tool calls, steps, errors, feedback and latency must be visible.",
+          check:
+            "Tool calls, steps, errors, feedback and latency must be visible.",
           result:
             "SSE done/error events, agent step timeline, 👍/👎 in the DB, latency logged.",
         },
@@ -255,7 +255,8 @@ export const propsPortfolioList: PortfolioListProps[] = [
       metricsTitle: "Measurements",
       tables: [
         {
-          title: "Why hybrid search? — held-out ~180 queries, retrieval experiment",
+          title:
+            "Why hybrid search? — held-out ~180 queries, retrieval experiment",
           columns: ["Configuration", "Recall@1", "Recall@3", "MRR@5", "Search"],
           rows: [
             { cells: ["Vector search", "53.2%", "91.5%", "0.727", "11 ms"] },
@@ -281,7 +282,9 @@ export const propsPortfolioList: PortfolioListProps[] = [
           columns: ["Category", "Questions", "Recall@1", "Recall@3"],
           rows: [
             { cells: ["fact — direct fact", "~60", "100%", "100%"] },
-            { cells: ["numeric — numbers and deadlines", "~60", "87%", "100%"] },
+            {
+              cells: ["numeric — numbers and deadlines", "~60", "87%", "100%"],
+            },
             {
               cells: [
                 "paraphrase — no verbatim keywords",
@@ -381,7 +384,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
               cells: [
                 "Held-out retrieval",
                 "Recall@1 87.2% · Recall@3 97.9%",
-                "Supporting number on the public pack — not internal production quality. Mixed-language still open",
+                "Supporting number on the public pack. Mixed-language still open",
               ],
             },
             {
@@ -407,8 +410,8 @@ export const propsPortfolioList: PortfolioListProps[] = [
         title: "Production & reliability",
         items: [
           {
-            title: "Internal production",
-            text: "Scale is in the numbers above. Latency and judge scores on this page are from the public test pack, not the NDA corpus.",
+            title: "Production",
+            text: "Scale is in the numbers above. Latency and judge scores on this page are from the public test pack.",
           },
           {
             title: "Streaming",
@@ -478,7 +481,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         "Default GLM-5.3-flash",
       ],
       conclusion:
-        "The result is three measured decisions — not the chatbot.\nKeep hybrid (+34 p.p. vs dense on RU/EN twins). Reject the reranker (−45 p.p., +~3 s). Default GLM-5.3-flash (previous generation sits at 25–50 s TTFT).\n87% Recall@1 and 5.0/5 are supporting scores on a public pack, not internal production quality.",
+        "The result is three measured decisions — not the chatbot.\nKeep hybrid (+34 p.p. vs dense on RU/EN twins). Reject the reranker (−45 p.p., +~3 s). Default GLM-5.3-flash (previous generation sits at 25–50 s TTFT).\n87% Recall@1 and 5.0/5 are supporting scores on a public pack.",
       footnote:
         "All numbers are reproducible: see backend/scripts/evaluate.py in the project repo.",
     },
@@ -503,20 +506,20 @@ export const propsPortfolioList: PortfolioListProps[] = [
     cardDescription:
       "A multi-agent analytics platform that turns a natural-language question into SQL, data analysis and a ready analytical result.",
     tagline:
-      "Natural-language analytics: SQL, a chart and an explanation. Internal production. This page is a personal demo on test data — not my employer's code.",
+      "Natural-language analytics: SQL, a chart and an explanation. This page is a personal demo on test data.",
     keyResultsTitle: "Scale and validation",
     keyResults: [
-      { value: "~15", label: "analysts · internal production" },
+      { value: "~15", label: "analysts" },
       { value: "~80", label: "scenarios / week" },
       { value: "~85%", label: "normalized SQL · held-out" },
-      { value: "2h→2min", label: "report prep · production" },
+      { value: "2h→2min", label: "report prep" },
       { value: "174", label: "pytest tests" },
       { value: "Python", label: "counts · LLM writes prose" },
     ],
     keyResultsNote:
-      "Scale is internal production. Demo and SQL eval on this page use a test dataset (RideGo ~21k rides) — not my employer's source or production databases.",
+      "Demo and SQL eval on this page use a test dataset (RideGo ~21k rides).",
     keyResultsLimitation:
-      "Production databases stay with my employer (NDA). Headline SQL quality is held-out normalized result correctness (~85%), not strict exact-match.",
+      "Headline SQL quality is held-out normalized result correctness (~85%), not strict exact-match.",
     technologies: [
       "Python",
       "FastAPI",
@@ -566,7 +569,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
       useCasesTitle: "What the project is for",
       useCasesListTitle: "Scenarios where this already works",
       useCasesIntro:
-        "Data lives in databases and Excel, and getting a number usually means an analyst ticket. SQL quality and latency on this page are from a test dataset, not production databases.",
+        "Data lives in databases and Excel, and getting a number usually means an analyst ticket. SQL quality and latency on this page are from a test dataset.",
       useCases: [
         {
           title: "Self-service analytics for business",
@@ -594,7 +597,10 @@ export const propsPortfolioList: PortfolioListProps[] = [
         {
           title: "Frontend",
           nodes: [
-            { label: "React 19 + Vite", note: "SSE streaming, RU/EN, dark/light" },
+            {
+              label: "React 19 + Vite",
+              note: "SSE streaming, RU/EN, dark/light",
+            },
             { label: "Execution trace", note: "live agent step-by-step view" },
             { label: "Document viewer", note: "PDF · DOCX · XLSX" },
           ],
@@ -602,43 +608,89 @@ export const propsPortfolioList: PortfolioListProps[] = [
         {
           title: "Routing (two levels)",
           nodes: [
-            { label: "Agent router", note: "data → Atlas, docs → Doc", accent: true },
-            { label: "Source router", note: "question → the right DB (LLM + heuristic)", accent: true },
-            { label: "Manual override", note: "checkboxes and the source selector" },
+            {
+              label: "Agent router",
+              note: "data → Atlas, docs → Doc",
+              accent: true,
+            },
+            {
+              label: "Source router",
+              note: "question → the right DB (LLM + heuristic)",
+              accent: true,
+            },
+            {
+              label: "Manual override",
+              note: "checkboxes and the source selector",
+            },
           ],
         },
         {
           title: "Atlas — SQL agent",
           nodes: [
-            { label: "Agent Loop (ReAct)", note: "prompt-based tool calling, up to 6 steps" },
-            { label: "Tools", note: "database_query · calculate · analyze · chart · finish" },
-            { label: "Self-correction", note: "SQL error → rewrite (2 attempts)", accent: true },
-            { label: "Insights (Python)", note: "trends · top-N · z-score · LLM never counts", accent: true },
+            {
+              label: "Agent Loop (ReAct)",
+              note: "prompt-based tool calling, up to 6 steps",
+            },
+            {
+              label: "Tools",
+              note: "database_query · calculate · analyze · chart · finish",
+            },
+            {
+              label: "Self-correction",
+              note: "SQL error → rewrite (2 attempts)",
+              accent: true,
+            },
+            {
+              label: "Insights (Python)",
+              note: "trends · top-N · z-score · LLM never counts",
+              accent: true,
+            },
           ],
         },
         {
           title: "Doc — RAG",
           nodes: [
             { label: "Hybrid BM25 + vector", note: "fastembed, 50+ languages" },
-            { label: "Russian stemming", note: "IDF weighting, fallback chunks" },
-            { label: "Citations [1] + viewer", note: "PDF page N · DOCX · XLSX table" },
+            {
+              label: "Russian stemming",
+              note: "IDF weighting, fallback chunks",
+            },
+            {
+              label: "Citations [1] + viewer",
+              note: "PDF page N · DOCX · XLSX table",
+            },
           ],
         },
         {
           title: "Data sources",
           nodes: [
-            { label: "RideGo (SQLite)", note: "test domain only, ~21k rides — not production data" },
-            { label: "PostgreSQL · ClickHouse", note: "schema introspection, dialect prompts" },
-            { label: "CSV / Excel", note: "SQL table + text chunks from one upload" },
-            { label: "'All uploads'", note: "virtual source, cross-file JOINs" },
+            { label: "RideGo (SQLite)", note: "test domain only, ~21k rides" },
+            {
+              label: "PostgreSQL · ClickHouse",
+              note: "schema introspection, dialect prompts",
+            },
+            {
+              label: "CSV / Excel",
+              note: "SQL table + text chunks from one upload",
+            },
+            {
+              label: "'All uploads'",
+              note: "virtual source, cross-file JOINs",
+            },
           ],
         },
         {
           title: "Operations",
           nodes: [
-            { label: "SQL guard", note: "SELECT-only, row limit, 8/30 s timeouts" },
+            {
+              label: "SQL guard",
+              note: "SELECT-only, row limit, 8/30 s timeouts",
+            },
             { label: "Feedback", note: "👍/👎 persisted + analytics panel" },
-            { label: "pytest + evaluation", note: "174 tests + golden set, temp DBs" },
+            {
+              label: "pytest + evaluation",
+              note: "174 tests + golden set, temp DBs",
+            },
           ],
         },
       ],
@@ -691,18 +743,22 @@ export const propsPortfolioList: PortfolioListProps[] = [
         },
         {
           title: "04 — Hybrid retrieval",
-          check: "BM25 + vector search handles exact terms, semantics and multilingual queries.",
+          check:
+            "BM25 + vector search handles exact terms, semantics and multilingual queries.",
           result:
             "Doc only. Russian stemming on BM25. The retrieval ablation lives on the RAG Chat case.",
         },
         {
           title: "05 — Transparent execution",
-          check: "SSE exposes routing, tool calls, retries and the final status.",
-          result: "ok / demo / partial / error on every response. No silent fallback.",
+          check:
+            "SSE exposes routing, tool calls, retries and the final status.",
+          result:
+            "ok / demo / partial / error on every response. No silent fallback.",
         },
         {
           title: "06 — Reproducible verification",
-          check: "174 tests, isolated databases and fake providers. Golden-set LLM evaluation runs as a separate pass.",
+          check:
+            "174 tests, isolated databases and fake providers. Golden-set LLM evaluation runs as a separate pass.",
           result:
             "Headline SQL quality is ~85% normalized result correctness on GLM-4.6 — not ~98% execution.",
         },
@@ -714,15 +770,69 @@ export const propsPortfolioList: PortfolioListProps[] = [
           stacked: true,
           columns: ["Component", "Tests", "Covers"],
           rows: [
-            { cells: ["Agent Loop (ReAct)", "22", "tool calling, self-correction, step limit, fallback"] },
-            { cells: ["SQL guard", "18", "DML bans, multi-statement, timeouts, row limit"] },
-            { cells: ["Analytics layer", "16", "trends, z-score threshold, top-N, RU/EN highlights"] },
-            { cells: ["Sources (CSV/Excel/PG/CH)", "27", "parsers, introspection, name dedup, password masking"] },
-            { cells: ["Routers (agent + source)", "26", "heuristic, LLM fallback, honest errors"] },
-            { cells: ["Doc RAG + app.db", "20", "steps, sources, citations, feedback stats"] },
-            { cells: ["Parameterized scenarios", "10", "substitution, defaults, migration"] },
-            { cells: ["Other (app_db, export)", "22", "CRUD, feedback, DB isolation"] },
-            { cells: ["Retrieval quality + analytics contracts", "13", "Recall@1/5, MRR (BM25/Vector/Hybrid), numeric golden contracts"] },
+            {
+              cells: [
+                "Agent Loop (ReAct)",
+                "22",
+                "tool calling, self-correction, step limit, fallback",
+              ],
+            },
+            {
+              cells: [
+                "SQL guard",
+                "18",
+                "DML bans, multi-statement, timeouts, row limit",
+              ],
+            },
+            {
+              cells: [
+                "Analytics layer",
+                "16",
+                "trends, z-score threshold, top-N, RU/EN highlights",
+              ],
+            },
+            {
+              cells: [
+                "Sources (CSV/Excel/PG/CH)",
+                "27",
+                "parsers, introspection, name dedup, password masking",
+              ],
+            },
+            {
+              cells: [
+                "Routers (agent + source)",
+                "26",
+                "heuristic, LLM fallback, honest errors",
+              ],
+            },
+            {
+              cells: [
+                "Doc RAG + app.db",
+                "20",
+                "steps, sources, citations, feedback stats",
+              ],
+            },
+            {
+              cells: [
+                "Parameterized scenarios",
+                "10",
+                "substitution, defaults, migration",
+              ],
+            },
+            {
+              cells: [
+                "Other (app_db, export)",
+                "22",
+                "CRUD, feedback, DB isolation",
+              ],
+            },
+            {
+              cells: [
+                "Retrieval quality + analytics contracts",
+                "13",
+                "Recall@1/5, MRR (BM25/Vector/Hybrid), numeric golden contracts",
+              ],
+            },
           ],
           footnote:
             "Tests run on isolated temp SQLite databases with fake providers — no API keys required, production data untouched. Full run ~50 s.",
@@ -746,16 +856,60 @@ export const propsPortfolioList: PortfolioListProps[] = [
             },
           ],
           footnote:
-            "GLM-4.6 held-out SQL eval on the public test pack, not production databases. Headline quality is normalized result correctness (~85%): same numbers after ignoring column aliases, row order and number format. Strict string exact-match is not a headline. ~98% only means the query executed.",
+            "GLM-4.6 held-out SQL eval on the public test pack. Headline quality is normalized result correctness (~85%): same numbers after ignoring column aliases, row order and number format. Strict string exact-match is not a headline. ~98% only means the query executed.",
         },
         {
           title: "Latency measurements — medians of 3 runs per model",
-          columns: ["Model", "Plan (LLM)", "Execution (DB)", "Answer (LLM)", "Total", "SQL ok"],
+          columns: [
+            "Model",
+            "Plan (LLM)",
+            "Execution (DB)",
+            "Answer (LLM)",
+            "Total",
+            "SQL ok",
+          ],
           rows: [
-            { cells: ["GLM-4.6 (Z.ai) — default", "13.5 s", "12 ms", "16.3 s", "~29.8 s", "2/3"], highlight: true },
-            { cells: ["GLM-5.2 (Z.ai)", "7.0 s", "6 ms", "9.4 s", "~16.4 s", "3/3"] },
-            { cells: ["GLM-5.3-flash (Z.ai)", "7.0 s", "8 ms", "4.8 s", "~11.9 s", "2/3"] },
-            { cells: ["GLM-5.3 (Z.ai)", "13.8 s", "11 ms", "5.1 s", "~19.0 s", "1/3"] },
+            {
+              cells: [
+                "GLM-4.6 (Z.ai) — default",
+                "13.5 s",
+                "12 ms",
+                "16.3 s",
+                "~29.8 s",
+                "2/3",
+              ],
+              highlight: true,
+            },
+            {
+              cells: [
+                "GLM-5.2 (Z.ai)",
+                "7.0 s",
+                "6 ms",
+                "9.4 s",
+                "~16.4 s",
+                "3/3",
+              ],
+            },
+            {
+              cells: [
+                "GLM-5.3-flash (Z.ai)",
+                "7.0 s",
+                "8 ms",
+                "4.8 s",
+                "~11.9 s",
+                "2/3",
+              ],
+            },
+            {
+              cells: [
+                "GLM-5.3 (Z.ai)",
+                "13.8 s",
+                "11 ms",
+                "5.1 s",
+                "~19.0 s",
+                "1/3",
+              ],
+            },
           ],
           footnote:
             "Medians of 3 runs of one question through the full cycle (plan → DB → answer). External API latency varies. GLM-4.6 stays the default: the ~85% SQL eval was run on it. GLM-5.2 is faster on this sample. GLM-5.3-flash is faster still but weaker SQL (2/3 and 1/3). Script: python scripts/latency_benchmark.py.",
@@ -765,7 +919,9 @@ export const propsPortfolioList: PortfolioListProps[] = [
           columns: ["Mechanism", "Value"],
           rows: [
             { cells: ["SQL timeout: local sources", "8 s"] },
-            { cells: ["SQL timeout: PostgreSQL / ClickHouse (remote)", "30 s"] },
+            {
+              cells: ["SQL timeout: PostgreSQL / ClickHouse (remote)", "30 s"],
+            },
             { cells: ["Row limit per query", "500 rows"] },
             { cells: ["Self-correction rounds", "2 (up to 3 attempts total)"] },
             { cells: ["Agent Loop: max steps", "6"] },
@@ -814,7 +970,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
               cells: [
                 "SQL quality",
                 "~85% normalized · ~98% executed",
-                "Supporting, public test pack — not production. Execution ≠ correctness",
+                "Supporting, public test pack. Execution ≠ correctness",
               ],
             },
             {
@@ -893,8 +1049,8 @@ export const propsPortfolioList: PortfolioListProps[] = [
         title: "Production & reliability",
         items: [
           {
-            title: "Internal production",
-            text: "Scale is in the numbers above. SQL eval and latency on this page are from the RideGo test pack, not production databases.",
+            title: "Production",
+            text: "Scale is in the numbers above. SQL eval and latency on this page are from the RideGo test pack.",
           },
           {
             title: "SQL Guard",
@@ -925,7 +1081,7 @@ export const propsPortfolioList: PortfolioListProps[] = [
         "Two agents, not one prompt",
       ],
       conclusion:
-        "The result is three measured decisions — not the chatbot.\nPython computes business numbers, the LLM writes prose. A failed SQL is guarded, rewritten twice, then an honest error — never a silent fake. Two specialized agents plus a dual router beat one universal prompt.\n~85% normalized SQL and 174 tests are supporting scores on a public pack. ~98% only means the query ran. 2h → 2min is production, not the demo.",
+        "The result is three measured decisions — not the chatbot.\nPython computes business numbers, the LLM writes prose. A failed SQL is guarded, rewritten twice, then an honest error — never a silent fake. Two specialized agents plus a dual router beat one universal prompt.\n~85% normalized SQL and 174 tests are supporting scores on a public pack. ~98% only means the query ran.",
       footnote:
         "Tests are reproducible: cd backend && pytest — isolated temp DBs, fake providers, no API keys.",
     },

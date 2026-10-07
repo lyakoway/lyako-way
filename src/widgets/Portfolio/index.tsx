@@ -28,6 +28,7 @@ import {
   ThumbOverlay,
   ThemeThumb,
   CardBody,
+  CardHead,
   CardName,
   LikeRow,
 } from "./style";
@@ -207,7 +208,7 @@ const Portfolio = () => {
       <Reveal as={HeroSection} delay={60}>
         <HeroRole>{portfolio.hero.role}</HeroRole>
         <HeroTitle>{portfolio.hero.title}</HeroTitle>
-        <HeroIntro>{portfolio.intro}</HeroIntro>
+        {portfolio.intro && <HeroIntro>{portfolio.intro}</HeroIntro>}
         <HeroChips>{portfolio.hero.chips}</HeroChips>
       </Reveal>
 
@@ -225,7 +226,10 @@ const Portfolio = () => {
               >
                 <ProjectThumb project={project} grad={grad} />
                 <CardBody>
-                  <CardName>{project.portfolioNameList}</CardName>
+                  <CardHead>
+                    <CardName>{project.portfolioNameList}</CardName>
+                    {project.likeable && <CardLikes slug={project.hrefNameList} />}
+                  </CardHead>
                   {project.cardDescription && (
                     <CardDescription>{project.cardDescription}</CardDescription>
                   )}
@@ -236,7 +240,6 @@ const Portfolio = () => {
                       ))}
                     </CardMetrics>
                   )}
-                  {project.likeable && <CardLikes slug={project.hrefNameList} />}
                   <CaseLink>
                     {portfolio.caseLink}
                     <span className="arrow">→</span>

@@ -263,20 +263,27 @@ export const CardName = styled.h3`
   font-weight: 600;
 `;
 
+// Шапка тела карточки: название слева, сердечко с лайками правее.
+export const CardHead = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+`;
+
 export const CardDate = styled.span`
   color: ${PANEL_TEXT_MUTED};
   font-size: 12px;
 `;
 
-// Сердечко и число лайков проекта — под датой, в такт ей по стилю.
+// Сердечко и число лайков проекта — в шапке карточки, правее названия.
 // Не интерактивно: карточка целиком ведёт в проект (лайк — на его странице),
 // поэтому pointer-events off, чтобы ряд не перехватывал клик по ссылке.
 export const LikeRow = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  /* отступ от метрик с красными точками выше */
-  margin-top: 8px;
+  flex-shrink: 0;
   color: ${PANEL_TEXT_MUTED};
   font-size: 12px;
   pointer-events: none;

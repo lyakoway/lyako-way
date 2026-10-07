@@ -21,8 +21,7 @@ export const personal: PersonalProps = {
   page: {
     hero: {
       role: "AI / LLM Engineer",
-      tagline:
-        "I ship production RAG and Text-to-SQL agents inside a large company's internal perimeter — the pipeline is chosen on a held-out eval, not from a popular paper.",
+      tagline: "I ship production RAG and Text-to-SQL agents.",
     },
     stats: [
       { value: "2 hours → 2 minutes", label: "Report preparation" },
@@ -38,35 +37,57 @@ export const personal: PersonalProps = {
     },
     products: {
       title: "AI products",
-      note: "Public GitHub demos are independently built personal projects of the same problem class — not my employer's source code. Production data stays under NDA.",
       items: [
         {
           name: "RAG Chat",
           href: "rag-chat",
-          tagline: "Document Q&A over PDF, Word and Excel — answers grounded in source citations.",
+          tagline:
+            "Document Q&A over PDF, Word and Excel — answers grounded in source citations.",
           paragraphs: [
             "**Architecture:** hybrid BM25 + vector search → RRF → LLM, plus an AI Agent with its own FastAPI tool loop.",
           ],
-          result:
-            "Internal usage (~2,000 docs, ~12 teams, ~200 questions/day). Held-out Recall@1 53% dense-only → 87% hybrid.",
+          result: "Held-out Recall@1 53% dense-only → 87% hybrid.",
           stack: {
             label: "Stack",
-            items: ["Python", "FastAPI", "RAG", "ChromaDB", "fastembed", "BM25", "RRF", "React", "TypeScript", "Vite"],
+            items: [
+              "Python",
+              "FastAPI",
+              "RAG",
+              "ChromaDB",
+              "fastembed",
+              "BM25",
+              "RRF",
+              "React",
+              "TypeScript",
+              "Vite",
+            ],
           },
         },
         {
           name: "AI Data Pilot",
           href: "ai-data-pilot",
-          tagline: "A multi-agent platform from a natural-language question to a ready analytical result.",
+          tagline:
+            "A multi-agent platform from a natural-language question to a ready analytical result.",
           paragraphs: [
             "**Atlas — data agent:** Natural Language → Text-to-SQL → Tool Calling → Analytics → Answer.",
             "**Doc — RAG agent:** Hybrid Search → Documents → Answer + Citations. Critical computations run in deterministic Python, not the LLM.",
           ],
           result:
-            "Internal usage (~15 analysts, ~80 scenarios/week). Report prep 2 hours → 2 minutes, ~85% normalized SQL, 174 tests.",
+            "Report prep 2 hours → 2 minutes, ~85% normalized SQL, 174 tests.",
           stack: {
             label: "Stack",
-            items: ["Python", "FastAPI", "ReAct", "Tool Calling", "Text-to-SQL", "RAG", "PostgreSQL", "ClickHouse", "React", "TypeScript"],
+            items: [
+              "Python",
+              "FastAPI",
+              "ReAct",
+              "Tool Calling",
+              "Text-to-SQL",
+              "RAG",
+              "PostgreSQL",
+              "ClickHouse",
+              "React",
+              "TypeScript",
+            ],
           },
         },
       ],
@@ -121,16 +142,55 @@ export const personal: PersonalProps = {
     },
     engineering: {
       title: "End-to-End Engineering",
-      steps: ["Architecture", "Backend", "AI", "Data", "Evaluation", "Frontend", "Infrastructure"],
+      steps: [
+        "Architecture",
+        "Backend",
+        "AI",
+        "Data",
+        "Evaluation",
+        "Frontend",
+        "Infrastructure",
+      ],
       text: "I cover the path from AI architecture and backend to frontend, evaluation and production.",
     },
     stack: {
       title: "Technology stack",
       groups: [
         { title: "Languages", items: ["Python", "TypeScript", "JavaScript"] },
-        { title: "LLM & agents", items: ["ReAct", "Tool Calling", "Text-to-SQL", "Multi-Agent", "Prompt / context"] },
-        { title: "RAG & eval", items: ["Hybrid BM25 + vectors", "RRF", "fastembed", "ChromaDB", "Held-out Recall@K", "LLM-as-a-Judge"] },
-        { title: "Backend & product", items: ["FastAPI", "PostgreSQL", "ClickHouse", "React", "Next.js", "Docker", "Kubernetes", "CI/CD"] },
+        {
+          title: "LLM & agents",
+          items: [
+            "ReAct",
+            "Tool Calling",
+            "Text-to-SQL",
+            "Multi-Agent",
+            "Prompt / context",
+          ],
+        },
+        {
+          title: "RAG & eval",
+          items: [
+            "Hybrid BM25 + vectors",
+            "RRF",
+            "fastembed",
+            "ChromaDB",
+            "Held-out Recall@K",
+            "LLM-as-a-Judge",
+          ],
+        },
+        {
+          title: "Backend & product",
+          items: [
+            "FastAPI",
+            "PostgreSQL",
+            "ClickHouse",
+            "React",
+            "Next.js",
+            "Docker",
+            "Kubernetes",
+            "CI/CD",
+          ],
+        },
       ],
     },
     growth: {
