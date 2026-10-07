@@ -650,7 +650,7 @@ export const IconMap = styled.div`
   width: 183px;
   height: 140px;
   position: absolute;
-  top: 70px;
+  top: 100px;
   right: 50px;
 `;
 

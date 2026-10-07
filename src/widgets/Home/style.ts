@@ -88,11 +88,11 @@ export const HomeStage = styled.div<{ $scale: number; $ready: boolean }>`
     }
   }
 
-  /* на широком экране тянемся на всю высоту карточки (= высоте сайдбара),
-     сцена остаётся прижатой к низу */
+  /* на широком экране тянемся на всю высоту карточки (= высоте сайдбара,
+     660px), сцена остаётся прижатой к низу */
   @media (min-width: 1250px) {
     aspect-ratio: auto;
-    max-height: none;
+    max-height: 660px;
     flex: 1;
   }
 `;

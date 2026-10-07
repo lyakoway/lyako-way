@@ -36,8 +36,16 @@ export const SidebarWrapper = styled.aside`
     position: sticky;
     top: 60px;
     margin-bottom: 0;
-    /* Отступы сверху и снизу одинаковые — карточка заканчивается сразу
-       после контента, без пустого хвоста от бывшего min-height. */
+    /* Высота = высоте блока «Дом» (комната ограничена теми же 660px):
+       обе карточки начинаются и заканчиваются на одной линии. */
+    height: 660px;
+    /* Контент распределяется по всей высоте с одинаковыми зазорами: все
+       элементы (инфо-блок, разделители, мессенджеры, настройки) — прямые
+       участники флекса (группы раскрыты через display: contents), поэтому
+       расстояния между ними и от краёв карточки равные. */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
     padding-top: 60px;
     padding-bottom: 60px;
     /* Фиксированная колонка: min-width:0 гасит min-content от имени без
@@ -153,7 +161,12 @@ export const JobTitle = styled.p`
   }
 `;
 
-export const SidebarMore = styled.div``;
+export const SidebarMore = styled.div`
+  @media (min-width: 1250px) {
+    /* раскрыть группу, чтобы её дети участвовали в раскладке сайдбара */
+    display: contents;
+  }
+`;
 
 export const Separator = styled.div`
   width: 100%;
@@ -164,6 +177,12 @@ export const Separator = styled.div`
   @media (min-width: 580px) {
     margin: 24px 0;
   }
+
+  /* На десктопе зазоры вокруг линии задаёт равномерное распределение
+     сайдбара (space-evenly) — собственные отступы линии выключены. */
+  @media (min-width: 1250px) {
+    margin: 0;
+  }
 `;
 
 // Группа контактов (разделитель + список). До 1250px скрыта: там навбар
@@ -172,6 +191,12 @@ export const Separator = styled.div`
 export const ContactsGroup = styled.div`
   @media (max-width: 1249px) {
     display: none;
+  }
+
+  @media (min-width: 1250px) {
+    /* раскрыть группу, чтобы разделитель и список распределялись
+       равномерно вместе с остальными элементами сайдбара */
+    display: contents;
   }
 `;
 
@@ -298,6 +323,11 @@ export const SettingsBox = styled.div`
 export const DesktopSettings = styled.div`
   @media (max-width: 1249px) {
     display: none;
+  }
+
+  @media (min-width: 1250px) {
+    /* раскрыть группу — как ContactsGroup (см. выше) */
+    display: contents;
   }
 `;
 

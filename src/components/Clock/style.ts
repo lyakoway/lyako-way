@@ -7,7 +7,8 @@ export const ClockWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  background: url(${myIconClock.src}), url(${myIconJs.src}),
+  background:
+    url(${myIconClock.src}), url(${myIconJs.src}),
     radial-gradient(
       circle,
       rgb(37, 73, 90) 0%,
@@ -20,7 +21,7 @@ export const ClockWrapper = styled.div`
   width: 118px;
   height: 118px;
   position: absolute;
-  top: 70px;
+  top: 100px;
   left: 430px;
   &:before {
     content: "";
