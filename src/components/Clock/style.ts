@@ -3,7 +3,7 @@ import styled from "styled-components";
 import myIconClock from "src/common/icon/clock/clock.png";
 import myIconJs from "src/common/icon/clock/js.png";
 
-export const ClockWrapper = styled.div<{ $holiday?: boolean }>`
+export const ClockWrapper = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
@@ -23,7 +23,7 @@ export const ClockWrapper = styled.div<{ $holiday?: boolean }>`
   position: absolute;
   top: 100px;
   /* Сдвиг вправо — только в новогодний период (пока показывается ёлка). */
-  left: ${({ $holiday }) => ($holiday ? "530px" : "430px")};
+  left: 430px;
   &:before {
     content: "";
     position: absolute;
