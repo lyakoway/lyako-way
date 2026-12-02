@@ -21,9 +21,12 @@ const balloon = keyframes`
 const Holidays = styled.h2<{ $visible: boolean }>`
   margin: 0;
   position: absolute;
-  right: 140px;
+  /* Якорь — левый край окна, а не правый: плашка растёт вправо и не
+     выезжает за левую границу сцены (overflow hidden обрезал «H»). */
+  left: 0;
   white-space: nowrap;
-  top: -25px;
+  /* Плашка целиком выше окна, хвостик снизу по центру смотрит на него. */
+  top: -105px;
   display: flex;
   z-index: 5;
   font-family: "Mountains of Christmas", cursive;
@@ -45,11 +48,13 @@ const Holidays = styled.h2<{ $visible: boolean }>`
     content: "";
     width: 0;
     height: 0;
+    /* Наклонный хвостик, как был, но по центру нижней грани. */
     border-left: 30px solid transparent;
     border-right: 0 solid transparent;
     border-top: 40px solid #fff;
     bottom: -31px;
-    right: 33px;
+    left: 50%;
+    margin-left: -15px;
     transform: rotateZ(-20deg);
   }
 `;
