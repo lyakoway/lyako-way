@@ -22,9 +22,12 @@ const blink = keyframes`
 
 const Tree = styled.div<{ $animate: boolean }>`
   position: relative;
-  top: 190px;
   left: -20px;
   z-index: 5;
+  /* Ёлку немного уменьшили (якорь — левый нижний угол: стоит на месте),
+     чтобы большая часть помещалась в панель. */
+  transform: scale(0.85);
+  transform-origin: bottom left;
 
   path {
     stroke: #fff;

@@ -54,7 +54,7 @@ const HeaderSection = () => {
             <NewYearTree themeLight={themeLight} />
           </NewYear>
         )}
-        <IconComp>
+        <IconComp $holiday={showTree}>
           {/* Оба слоя рендерятся всегда; какой виден — решает html[data-theme]
               через CSS (верная тема с первой отрисовки, без ожидания JS).
               Светлая — LCP: priority => next вставит preload + fetchpriority. */}

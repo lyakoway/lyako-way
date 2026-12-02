@@ -23,7 +23,7 @@ const Holidays = styled.h2<{ $visible: boolean }>`
   position: absolute;
   /* Якорь — левый край окна, а не правый: плашка растёт вправо и не
      выезжает за левую границу сцены (overflow hidden обрезал «H»). */
-  left: 0;
+  left: -80px;
   white-space: nowrap;
   /* Плашка целиком выше окна, хвостик снизу по центру смотрит на него. */
   top: -105px;
@@ -53,7 +53,7 @@ const Holidays = styled.h2<{ $visible: boolean }>`
     border-right: 0 solid transparent;
     border-top: 40px solid #fff;
     bottom: -31px;
-    left: 50%;
+    left: 80%;
     margin-left: -15px;
     transform: rotateZ(-20deg);
   }

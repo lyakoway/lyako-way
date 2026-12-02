@@ -3,6 +3,7 @@ import { useSelectorTyped } from "src/store";
 
 import { ClockWrapper, Hour, Min, Sec } from "./style";
 import { useTime } from "src/features/customHooks";
+import { isNewYearPeriod } from "src/common/utils/isNewYearPeriod";
 
 const Clock = () => {
   const [hour, min, sec] = useTime();
@@ -11,6 +12,9 @@ const Clock = () => {
   const [secClock, setSecClock] = useState(0);
   const deg = 6;
 
+  // Сдвиг часов вправо — только пока показывается ёлка.
+  const holiday = isNewYearPeriod();
+
   useEffect(() => {
     setHourClock(hour * 30 + minClock / 12);
     setMinClock(min * deg);
@@ -18,7 +22,7 @@ const Clock = () => {
   }, [hour, min, sec]);
 
   return (
-    <ClockWrapper>
+    <ClockWrapper $holiday={holiday}>
       <Hour style={{ transform: `rotateZ(${hourClock}deg)` }} id="hr" />
       <Min style={{ transform: `rotateZ(${minClock}deg)` }} id="mn" />
       <Sec style={{ transform: `rotateZ(${secClock}deg)` }} id="sc" />

@@ -241,13 +241,15 @@ export const HeaderSectionFon = styled.div`
 // (LCP) и оптимизации формата (AVIF/WebP). Контейнер сохраняет размер и
 // позицию, поэтому проценты вложенных оверлеев (экран, монитор, пар) не
 // меняются.
-export const IconComp = styled.div`
+export const IconComp = styled.div<{ $holiday?: boolean }>`
   display: flex;
   width: 697px;
   height: 321px;
   position: absolute;
   bottom: 0;
-  left: 230px;
+  /* Стол сдвинут вправо вместе с окном — только в новогодний период
+     (пока показывается ёлка); после праздников возвращается на место. */
+  left: ${({ $holiday }) => ($holiday ? "255px" : "230px")};
   z-index: 10;
 `;
 
@@ -690,5 +692,9 @@ export const NewYear = styled.div`
   display: flex;
   position: absolute;
   right: -196px;
-  left: -256px;
+  /* Дерево подвинутo вправо: большая часть ёлки остаётся в панели. */
+  left: 30px;
+  /* Ёлка стоит на полу панели — привязка к нижнему краю сцены,
+     опущена на 10px ниже края (низ уходит под срез панели). */
+  bottom: -10px;
 `;

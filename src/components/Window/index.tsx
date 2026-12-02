@@ -30,6 +30,7 @@ import Weather from "src/components/Window/Weather";
 import { SantaClaus } from "src/components/SantaClaus";
 import { HappyHolidays } from "src/components/HappyHolidays";
 import SantaClausWithDeer from "src/components/SantaClausWithDeer";
+import { isNewYearPeriod } from "src/common/utils/isNewYearPeriod";
 
 interface WindowLightProps {
   themeLight?: boolean;
@@ -39,6 +40,9 @@ const Window: FC<WindowLightProps> = ({ themeLight }) => {
   const { climate } = useSelectorTyped(({ climate }) => climate);
   const [dayToNightColor, setDayToNightColor] = useState<string>("#0c2233");
   const [moonOrSunColor, setMoonOrSunColor] = useState<string>("#fff");
+
+  // Перестановка сцены (окно правее и выше) — только пока показывается ёлка.
+  const holiday = isNewYearPeriod();
 
   const trigger = useForceUpdate(climate);
 
@@ -81,7 +85,7 @@ const Window: FC<WindowLightProps> = ({ themeLight }) => {
   });
 
   return (
-    <WindowWrapper>
+    <WindowWrapper $holiday={holiday}>
       <HappyHolidays themeLight={themeLight} />
       <WindowView
         data-window-view

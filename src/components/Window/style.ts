@@ -34,7 +34,7 @@ const lightning = keyframes`
 
 const lightOffSun = (
   $lightOffOpacitySun: number,
-  $lightOffOpacityMoon: number
+  $lightOffOpacityMoon: number,
 ) => keyframes`
   from {
     opacity: 0.3;
@@ -47,7 +47,7 @@ const lightOffSun = (
 
 const lightOffSunTime = (
   $lightOffOpacitySun: number,
-  $lightOffOpacityMoon: number
+  $lightOffOpacityMoon: number,
 ) => keyframes`
   from { 
     opacity: 0.8;
@@ -59,7 +59,7 @@ const lightOffSunTime = (
 
 const lightOffMoon = (
   $lightOffOpacitySun: number,
-  $lightOffOpacityMoon: number
+  $lightOffOpacityMoon: number,
 ) => keyframes`
   from {
     opacity: 0.8;
@@ -72,7 +72,7 @@ const lightOffMoon = (
 
 const lightOffMoonTime = (
   $lightOffOpacitySun: number,
-  $lightOffOpacityMoon: number
+  $lightOffOpacityMoon: number,
 ) => keyframes`
   from {
     opacity: 0.3;
@@ -112,10 +112,13 @@ export const WindowSill = styled.div`
   background: #fff;
 `;
 
-export const WindowWrapper = styled.div`
+export const WindowWrapper = styled.div<{ $holiday?: boolean }>`
   position: absolute;
+  /* Пока показывается ёлка (новогодний период) окно сдвинуто вправо и
+     приподнято — слева освобождаем место дереву; после праздников
+     возвращается на прежнее место. */
   left: 90px;
-  bottom: 150px;
+  bottom: ${({ $holiday }) => ($holiday ? "260px" : "150px")};
   width: 260px;
   height: 340px;
   background: #fff;
@@ -144,17 +147,17 @@ export const WindowLight = styled.div<WindowLightProps>`
     $timeLeftSunMoon,
     $lightOffOpacitySun,
     $lightOffOpacityMoon,
-  }) =>
-    css`
-      animation: ${$themeLight
-            ? lightOffSun($lightOffOpacitySun, $lightOffOpacityMoon)
-            : lightOffMoon($lightOffOpacitySun, $lightOffOpacityMoon)}
-          4s infinite normal linear forwards,
-        ${$themeLight
-            ? lightOffSunTime($lightOffOpacitySun, $lightOffOpacityMoon)
-            : lightOffMoonTime($lightOffOpacitySun, $lightOffOpacityMoon)}
-          ${$timeLeftSunMoon}s infinite normal linear forwards 4s;
-    `}
+  }) => css`
+    animation:
+      ${$themeLight
+          ? lightOffSun($lightOffOpacitySun, $lightOffOpacityMoon)
+          : lightOffMoon($lightOffOpacitySun, $lightOffOpacityMoon)}
+        4s infinite normal linear forwards,
+      ${$themeLight
+          ? lightOffSunTime($lightOffOpacitySun, $lightOffOpacityMoon)
+          : lightOffMoonTime($lightOffOpacitySun, $lightOffOpacityMoon)}
+        ${$timeLeftSunMoon}s infinite normal linear forwards 4s;
+  `}
 `;
 
 export const WindowLightLeft = styled(WindowLight)<WindowLightProps>`
@@ -231,16 +234,15 @@ export const WindowHotspot = styled.div<WindowLightProps>`
     $timeLeftSunMoon,
     $lightOffOpacitySun,
     $lightOffOpacityMoon,
-  }) =>
-    css`
-      animation: ${$themeLight
-            ? lightOffSun($lightOffOpacitySun, $lightOffOpacityMoon)
-            : lightOffMoon($lightOffOpacitySun, $lightOffOpacityMoon)}
-          4s infinite normal linear forwards,
-        ${$themeLight
-            ? lightOffSunTime($lightOffOpacitySun, $lightOffOpacityMoon)
-            : lightOffMoonTime($lightOffOpacitySun, $lightOffOpacityMoon)}
-          ${$timeLeftSunMoon}s infinite normal linear forwards 4s;
-    `}
+  }) => css`
+    animation:
+      ${$themeLight
+          ? lightOffSun($lightOffOpacitySun, $lightOffOpacityMoon)
+          : lightOffMoon($lightOffOpacitySun, $lightOffOpacityMoon)}
+        4s infinite normal linear forwards,
+      ${$themeLight
+          ? lightOffSunTime($lightOffOpacitySun, $lightOffOpacityMoon)
+          : lightOffMoonTime($lightOffOpacitySun, $lightOffOpacityMoon)}
+        ${$timeLeftSunMoon}s infinite normal linear forwards 4s;
+  `}
 `;
-
