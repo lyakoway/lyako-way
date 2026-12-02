@@ -156,6 +156,15 @@ export const JobTitle = styled.p`
   font-size: 12px;
   font-weight: 400;
 
+  /* <580px — без подложки: три строки правее аватарки (80px) не должны
+     быть выше самой аватарки. */
+  @media (max-width: 579px) {
+    padding: 0;
+    background: none;
+    border: none;
+    line-height: 1.2;
+  }
+
   @media (min-width: 1250px) {
     margin: 0 auto;
   }
