@@ -116,6 +116,30 @@ const SECTION_ICONS = {
       />
     </svg>
   ),
+  mlops: (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect
+        x="3.5"
+        y="4"
+        width="17"
+        height="6.5"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <rect
+        x="3.5"
+        y="13.5"
+        width="17"
+        height="6.5"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <circle cx="7.5" cy="7.25" r="1" fill="currentColor" />
+      <circle cx="7.5" cy="16.75" r="1" fill="currentColor" />
+    </svg>
+  ),
   stack: (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
@@ -318,6 +342,17 @@ const About = () => {
           ))}
         </PipelineFlow>
         <AccentText>{page.engineering.text}</AccentText>
+      </Reveal>
+
+      {/* MLOps и надёжность в проде — что умею past deploy */}
+      <Reveal as={SectionBlock} delay={225} x={64} y={0}>
+        <SectionHead icon={SECTION_ICONS.mlops} title={page.mlops.title} />
+        <AboutText>{page.mlops.intro}</AboutText>
+        <AboutBullets>
+          {page.mlops.items.map((item, i) => (
+            <li key={i} dangerouslySetInnerHTML={{ __html: withBold(item) }} />
+          ))}
+        </AboutBullets>
       </Reveal>
 
       {/* Технологический стек */}

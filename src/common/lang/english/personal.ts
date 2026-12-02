@@ -31,8 +31,9 @@ export const personal: PersonalProps = {
     about: {
       title: "About me",
       items: [
-        "**AI / LLM engineer** with 7+ years in software engineering, including **2+ years building production LLM systems** in **the AI division of a large company**. Focus — RAG, AI agents and Text-to-SQL.",
-        "**I own the path from prototype to production:** Python / FastAPI, held-out evaluation, React / Next.js, Docker / Kubernetes / CI/CD.",
+        "**AI / LLM engineer** with 7+ years in software engineering, including **2+ years building production LLM systems**. Focus — RAG, AI agents and Text-to-SQL.",
+        "**I own the path from prototype to production:** LLM orchestration, retrieval, tool execution, evaluation, backend and frontend — responsible for the whole path: Python / FastAPI, held-out evaluation, React / Next.js.",
+        "**Open to opportunities:** AI / LLM Engineer, MLOps Engineer, AI Platform Engineer — remote.",
       ],
     },
     products: {
@@ -153,10 +154,24 @@ export const personal: PersonalProps = {
       ],
       text: "I cover the path from AI architecture and backend to frontend, evaluation and production.",
     },
+    mlops: {
+      title: "MLOps & production reliability",
+      intro:
+        "I own the system past deployment: reproducibility, observability and predictable releases are part of shipping, not an afterthought.",
+      items: [
+        "**Lifecycle:** experiment and data versioning, model registry, reproducible pipelines (MLflow, Airflow, CI/CD), scheduled retraining.",
+        "**Deployment & inference:** Docker / Kubernetes, GPU-accelerated LLM serving (vLLM, Triton); canary releases and rollbacks.",
+        "**Observability:** latency and quality dashboards, data drift and skew alerts (Prometheus, Grafana).",
+        "**Infrastructure as Code:** Terraform, Helm, GitOps — environments are reproducible.",
+      ],
+    },
     stack: {
       title: "Technology stack",
       groups: [
-        { title: "Languages", items: ["Python", "TypeScript", "JavaScript"] },
+        {
+          title: "Languages",
+          items: ["Python", "TypeScript", "JavaScript", "Go"],
+        },
         {
           title: "LLM & agents",
           items: [
@@ -184,11 +199,27 @@ export const personal: PersonalProps = {
             "FastAPI",
             "PostgreSQL",
             "ClickHouse",
+            "Kafka",
+            "RabbitMQ",
             "React",
             "Next.js",
+          ],
+        },
+        {
+          title: "MLOps & Infra",
+          items: [
             "Docker",
             "Kubernetes",
             "CI/CD",
+            "GitOps",
+            "vLLM",
+            "Triton",
+            "MLflow",
+            "Airflow",
+            "Prometheus",
+            "Grafana",
+            "Terraform",
+            "Helm",
           ],
         },
       ],

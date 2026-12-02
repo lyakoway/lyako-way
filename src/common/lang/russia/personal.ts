@@ -31,8 +31,9 @@ export const personal: PersonalProps = {
     about: {
       title: "Обо мне",
       items: [
-        "**AI / LLM-инженер** с 7+ годами в разработке ПО, из них **2+ года — production LLM-системы** в **AI-подразделении крупной компании**. Фокус — RAG, AI-агенты и Text-to-SQL.",
-        "**Веду путь от прототипа до production:** Python / FastAPI, held-out evaluation, React / Next.js, Docker / Kubernetes / CI/CD.",
+        "**AI / LLM-инженер** с 7+ годами в разработке ПО, из них **2+ года — production LLM-системы**. Фокус — RAG, AI-агенты и Text-to-SQL.",
+        "**Веду путь от прототипа до production:** LLM-оркестрация, retrieval, вызов инструментов, evaluation, backend и фронтенд — отвечаю за весь путь: Python / FastAPI, held-out evaluation, React / Next.js.",
+        "**Открыт к предложениям:** AI / LLM Engineer, MLOps Engineer, AI Platform Engineer — удалённо.",
       ],
     },
     products: {
@@ -153,10 +154,24 @@ export const personal: PersonalProps = {
       ],
       text: "Веду путь от AI-архитектуры и backend до frontend, evaluation и production.",
     },
+    mlops: {
+      title: "MLOps и надёжность в проде",
+      intro:
+        "Веду систему дальше деплоя: воспроизводимость, наблюдаемость и предсказуемые релизы — часть поставки, а не «потом».",
+      items: [
+        "**Жизненный цикл:** версионирование экспериментов и данных, реестр моделей, воспроизводимые пайплайны (MLflow, Airflow, CI/CD), переобучение по расписанию.",
+        "**Деплой и инференс:** Docker / Kubernetes, GPU-инференс LLM (vLLM, Triton); релизы — canary и откат.",
+        "**Наблюдаемость:** дашборды латентности и качества, алерты на дрейф данных и скос выборки (Prometheus, Grafana).",
+        "**Инфраструктура как код:** Terraform, Helm, GitOps — окружения воспроизводимы.",
+      ],
+    },
     stack: {
       title: "Технологический стек",
       groups: [
-        { title: "Languages", items: ["Python", "TypeScript", "JavaScript"] },
+        {
+          title: "Languages",
+          items: ["Python", "TypeScript", "JavaScript", "Go"],
+        },
         {
           title: "LLM & agents",
           items: [
@@ -184,11 +199,27 @@ export const personal: PersonalProps = {
             "FastAPI",
             "PostgreSQL",
             "ClickHouse",
+            "Kafka",
+            "RabbitMQ",
             "React",
             "Next.js",
+          ],
+        },
+        {
+          title: "MLOps & Infra",
+          items: [
             "Docker",
             "Kubernetes",
             "CI/CD",
+            "GitOps",
+            "vLLM",
+            "Triton",
+            "MLflow",
+            "Airflow",
+            "Prometheus",
+            "Grafana",
+            "Terraform",
+            "Helm",
           ],
         },
       ],

@@ -190,6 +190,8 @@ export interface PersonalProfilePageProps {
   };
   // End-to-End Engineering — одна строка-пайплайн и одно предложение.
   engineering: { title: string; steps: string[]; text: string };
+  // MLOps и надёжность в проде — тезис + пункты (что умею past deploy).
+  mlops: { title: string; intro: string; items: string[] };
   stack: { title: string; groups: PersonalGroupProps[] };
   growth: { title: string; chips: string[]; text: string };
 }
