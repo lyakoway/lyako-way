@@ -18,6 +18,19 @@ const balloon = keyframes`
   }
 `;
 
+// <1024px: тот же цикл появления, но без подъёма (translateY убран).
+const balloonFlat = keyframes`
+  0%, 50%, 70% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  90%, 100% {
+    opacity: 0;
+  }
+`;
+
 const Holidays = styled.h2<{ $visible: boolean }>`
   margin: 0;
   position: absolute;
@@ -41,6 +54,12 @@ const Holidays = styled.h2<{ $visible: boolean }>`
     $visible &&
     css`
       animation: ${balloon} 24s ease-in forwards;
+
+      /* <1024px — плашка на 10px ниже и без анимации поднятия/опускания. */
+      @media (max-width: 1023px) {
+        top: -95px;
+        animation-name: ${balloonFlat};
+      }
     `}
 
   &::before {
