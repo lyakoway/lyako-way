@@ -18,6 +18,9 @@ async function redis(path: string): Promise<number | null> {
   const res = await fetch(`${REST_URL}/${path}`, {
     headers: { Authorization: `Bearer ${REST_TOKEN}` },
     cache: "no-store",
+    // Upstash отвечает за ~0.1–0.3s; если связь пропала, не ждём стандартные
+    // 10s connect-timeout — отдаём фолбэк быстро (см. catch в handler).
+    signal: AbortSignal.timeout(3000),
   });
   if (!res.ok) throw new Error(`Upstash ${res.status}`);
   const data = (await res.json()) as { result?: string | null };
