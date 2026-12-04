@@ -9,8 +9,6 @@ import {
 
 import myIconMap from "src/common/icon/icon-header/map.png";
 import myIconMapn from "src/common/icon/icon-header/mapn.png";
-import myIconBook from "src/common/icon/icon-header/books.png";
-import myIconBookn from "src/common/icon/icon-header/booksn.png";
 import myIconPicture from "src/common/icon/icon-header/image.png";
 import myIconPicturen from "src/common/icon/icon-header/imagen.png";
 import { bgTransition } from "src/common/utils/bgTransition";
@@ -656,12 +654,7 @@ export const IconMap = styled.div`
   right: 50px;
 `;
 
-export const IconBook = styled.div`
-  background: url(${myIconBook.src}) no-repeat;
-  html[data-theme="dark"] & {
-    background: url(${myIconBookn.src}) no-repeat;
-  }
-  ${bgTransition};
+export const Bookshelf = styled.div`
   display: flex;
   width: 212px;
   height: 96px;

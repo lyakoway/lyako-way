@@ -6,7 +6,7 @@ import {
   HeaderSectionFon,
   IconComp,
   IconMap,
-  IconBook,
+  Bookshelf,
   NewYear,
   IconCompImage,
   CodeScreen,
@@ -33,6 +33,7 @@ import LampSwitch from "src/ui/LampSwitch";
 
 import { isNewYearPeriod } from "src/common/utils/isNewYearPeriod";
 import { NewYearTree } from "src/components/NewYearTree";
+import { ShelfBooks } from "src/components/ShelfBooks";
 
 // Анимированная сцена рабочего стола (стол, монитор, часы, окно, полка с
 // книгами). Сайд-эффекты (лайки, погода→климат, гео→язык) вынесены в
@@ -107,7 +108,11 @@ const HeaderSection = () => {
         <IconMap />
         <Window themeLight={themeLight} />
         <Clock />
-        <IconBook />
+        {/* Полка с книгами нарисована кодом (SVG) вместо books.png —
+            см. src/components/ShelfBooks. */}
+        <Bookshelf>
+          <ShelfBooks />
+        </Bookshelf>
       </HeaderSectionFon>
     </HeaderSectionWrapper>
   );
