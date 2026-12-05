@@ -12,15 +12,25 @@ const REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
 
 const keyFor = (id: string) => `likes:${id}`;
 
+// После сбоя связи чтения (GET) не ходят в Upstash это время, а сразу
+// получают фолбэк: иначе при недоступном Upstash каждый счётчик на странице
+// ждёт полного таймаута. Окно короткое — сеть может быть просто нестабильной,
+// и уже следующий запрос дошёл бы. Запись лайка (POST) всегда пробует —
+// голос пользователя терять нельзя.
+const FAIL_FAST_MS = 10_000;
+let downUntil = 0;
+
 // Команда REST API: /get/<key> или /incrby/<key>/<delta>.
 // Возвращает число или null (ключа ещё нет / ответ без result).
 async function redis(path: string): Promise<number | null> {
   const res = await fetch(`${REST_URL}/${path}`, {
     headers: { Authorization: `Bearer ${REST_TOKEN}` },
     cache: "no-store",
-    // Upstash отвечает за ~0.1–0.3s; если связь пропала, не ждём стандартные
-    // 10s connect-timeout — отдаём фолбэк быстро (см. catch в handler).
-    signal: AbortSignal.timeout(3000),
+    // На Vercel Upstash отвечает за ~0.1–0.3s. На некоторых сетях маршрут до
+    // него теряет часть пакетов: рукопожатие TCP повторяется через секунду, и
+    // запрос занимает 2–4s. Поэтому ждём до 5s (хватает на одно повторение),
+    // но не системные 10s+ — при реальном сбое связи отдаём фолбэк (см. catch).
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`Upstash ${res.status}`);
   const data = (await res.json()) as { result?: string | null };
@@ -48,6 +58,7 @@ export default async function handler(
 
   try {
     if (req.method === "GET") {
+      if (Date.now() < downUntil) return res.status(200).json({});
       const value = await redis(`get/${key}`);
       // Ключа ещё нет — пустой объект (клиент оставит текущее значение)
       if (value == null) return res.status(200).json({});
@@ -63,7 +74,16 @@ export default async function handler(
 
     return res.status(405).json({ message: "Method not allowed" });
   } catch (err) {
-    console.error("Upstash error:", err);
+    downUntil = Date.now() + FAIL_FAST_MS;
+    // Таймаут — штатная ситуация при плохой связи: пишем коротко, без стека
+    // (в вывод DOMException попадает листинг всех кодов ошибок).
+    if (err instanceof Error && err.name === "TimeoutError") {
+      console.warn(
+        `[likes] Upstash timeout (${req.method} ${key}) — фолбэк; чтения пропускаются ${FAIL_FAST_MS / 1000}s`
+      );
+    } else {
+      console.error("Upstash error:", err);
+    }
     return res.status(200).json({}); // пустой объект — клиент не обнулится
   }
 }
