@@ -2,22 +2,20 @@ import React from "react";
 import styled from "styled-components";
 
 // Полка с книгами, нарисованная кодом вместо растровых books.png/booksn.png.
-// Геометрия и цвета сняты попиксельно с оригинала (209×96):
+// Размеры и положение сняты с оригинала (209×96):
 //   — доска: x 1–202, лицевая грань y 77.5–87.5 + тень под ней;
-//   — белая книга «CSS»: x 27–45, верх y 18, тёмная шапка снизу (y 63–79);
-//   — тёмная книга «HTML»: x 45–61, верх y 6, тёмная куртка до y 63, ниже —
-//     светлая полоса; справа узкая тень;
-//   — наклонная книга «JS»: того же формата, что книги стека (16×60), с
-//     наклоном −10° и тёмной шапкой снизу; верхом опирается на «HTML»,
-//     низом стоит на доске;
-//   — книги стека AI Engineer / MLOps / Python;
+//   — книги CSS и HTML (HTML выше), наклонная книга «JS» (опирается на
+//     «HTML») и книги стека AI Engineer / MLOps / Python — все в одном
+//     стиле (см. Spine): цветной корешок, тёмные полоски сверху и снизу,
+//     притенённая правая грань, надпись по центру;
 //   — цветок: 6 лепестков вокруг жёлтой сердцевины, стебель с двумя парами
 //     листьев, жёлтый горшок с оранжевой полосой под кромкой. От книг горшок
 //     отделён небольшим промежутком (~10).
-// Надписи на корешках, как в оригинале, повёрнуты на 90° по часовой и
-// отцентрованы по корешку (см. spineText).
-// В тёмной теме палитра приглушается (замер с booksn.png: цвета ×~0.6).
-// Плавная смена темы — как у прежних фонов (fill 4s ease, см. bgTransition).
+// Надписи на корешках повёрнуты на 90° по часовой и отцентрованы по корешку
+// (см. spineText).
+// В тёмной теме палитра приглушается (цвета ×~0.6, как у остальных элементов
+// сцены). Плавная смена темы — как у прежних фонов (fill 4s ease, см.
+// bgTransition).
 
 const ShelfSvg = styled.svg`
   display: block;
@@ -45,57 +43,16 @@ const ShelfSvg = styled.svg`
     opacity: 0.2;
   }
 
-  /* ——— Тёмные части книг: шапки, куртка «HTML», надпись «JS» ——— */
-  & .ink-dark {
-    fill: #373737;
+  /* ——— Книги ——— */
+  & .nb-blue {
+    fill: #4a8fe0;
   }
-  & .ink-darker {
-    fill: #2e2e2e;
+  & .nb-red {
+    fill: #f2664a;
   }
-
-  /* ——— Белая книга «CSS»: белая и серая половины корешка ——— */
-  & .b-css-face {
-    fill: #e1e1e1;
+  & .nb-yellow {
+    fill: #ffd93b;
   }
-  & .b-css-side {
-    fill: #cccccc;
-  }
-  & .b-css-text {
-    fill: #444444;
-  }
-
-  /* ——— Тёмная книга «HTML» ——— */
-  & .b-html-face {
-    fill: #e1e1e1;
-  }
-  & .b-html-side {
-    fill: #b4b4b3;
-  }
-  & .b-html-edge {
-    fill: #767676;
-  }
-  & .b-html-edge-r {
-    fill: #252525;
-  }
-  & .b-html-shadow {
-    fill: rgba(0, 0, 0, 0.32);
-  }
-  & .b-html-text {
-    fill: #b4b4b3;
-  }
-
-  /* ——— Наклонная книга ——— */
-  & .b-lean-face {
-    fill: #e6e2d0;
-  }
-  & .b-lean-side {
-    fill: #d0ccbc;
-  }
-  & .b-lean-text {
-    fill: #373737;
-  }
-
-  /* ——— Книги стека ——— */
   & .nb-teal {
     fill: #3aacbc;
   }
@@ -130,7 +87,7 @@ const ShelfSvg = styled.svg`
     fill: #ef7469;
   }
 
-  /* ——— Тёмная тема: палитра приглушена (замер booksn.png) ——— */
+  /* ——— Тёмная тема: палитра приглушена ——— */
   html[data-theme="dark"] & .plank-face {
     fill: #263c4c;
   }
@@ -145,45 +102,15 @@ const ShelfSvg = styled.svg`
     fill: #1e3955;
   }
 
-  html[data-theme="dark"] & .ink-dark {
-    fill: #2e3337;
+  html[data-theme="dark"] & .nb-blue {
+    fill: #305c96;
   }
-  html[data-theme="dark"] & .ink-darker {
-    fill: #292e33;
+  html[data-theme="dark"] & .nb-red {
+    fill: #a14430;
   }
-
-  html[data-theme="dark"] & .b-css-face,
-  html[data-theme="dark"] & .b-html-face {
-    fill: #8a8f93;
+  html[data-theme="dark"] & .nb-yellow {
+    fill: #ab9029;
   }
-  html[data-theme="dark"] & .b-css-side {
-    fill: #7e8488;
-  }
-  html[data-theme="dark"] & .b-css-text {
-    fill: #2e3337;
-  }
-
-  html[data-theme="dark"] & .b-html-side,
-  html[data-theme="dark"] & .b-html-text {
-    fill: #71777b;
-  }
-  html[data-theme="dark"] & .b-html-edge {
-    fill: #50555a;
-  }
-  html[data-theme="dark"] & .b-html-edge-r {
-    fill: #252a2f;
-  }
-
-  html[data-theme="dark"] & .b-lean-face {
-    fill: #8d8f8a;
-  }
-  html[data-theme="dark"] & .b-lean-side {
-    fill: #818483;
-  }
-  html[data-theme="dark"] & .b-lean-text {
-    fill: #2e3337;
-  }
-
   html[data-theme="dark"] & .nb-teal {
     fill: #256874;
   }
@@ -236,12 +163,64 @@ const spineText = (cx: number, cy: number, fontSize: number) => {
   };
 };
 
-// Наклонная книга «JS» — до поворота это прямоугольник 16×60 (формат книг
-// стека). Повёрнута на −10° вокруг середины низа: низ стоит на доске, верх
-// уходит влево — к книге «HTML». Наклон меньше оригинального (−12°): при
-// такой толщине книга иначе дотягивается до «AI Engineer».
-const LEAN = { x: 73, y: 18, w: 16, h: 60, cap: 15 };
-const LEAN_TRANSFORM = `rotate(-10 ${LEAN.x + LEAN.w / 2} ${LEAN.y + LEAN.h})`;
+// Толщина книги и детали корешка, одинаковые для всех книг полки.
+const SPINE = { width: 16, band: 3, edge: 2 } as const;
+
+// Корешок книги: цветной, со скруглёнными углами, тёмными полосками сверху
+// и снизу и притенённой правой гранью. (x, y) — левый верхний угол, h —
+// высота. Для наклонной книги координаты задаются до поворота.
+const Spine: React.FC<{ x: number; y: number; h: number; color: string }> = ({
+  x,
+  y,
+  h,
+  color,
+}) => (
+  <>
+    <rect className={color} x={x} y={y} width={SPINE.width} height={h} rx="1.5" />
+    <rect x={x} y={y} width={SPINE.width} height={SPINE.band} rx="1.5" fill="rgba(0,0,0,0.22)" />
+    <rect
+      x={x}
+      y={y + h - SPINE.band}
+      width={SPINE.width}
+      height={SPINE.band}
+      fill="rgba(0,0,0,0.22)"
+    />
+    <rect
+      x={x + SPINE.width - SPINE.edge}
+      y={y}
+      width={SPINE.edge}
+      height={h}
+      fill="rgba(0,0,0,0.12)"
+    />
+  </>
+);
+
+// Надпись на корешке: по центру светлой части (между полосками). На светлых
+// корешках (жёлтый, оранжевый) текст тёмный — dark.
+const SpineLabel: React.FC<{
+  x: number;
+  y: number;
+  h: number;
+  dark?: boolean;
+  children: React.ReactNode;
+}> = ({ x, y, h, dark, children }) => (
+  <text
+    className={dark ? "nb-text-dark" : "nb-text-light"}
+    {...SPINE_FONT}
+    {...spineText(x + SPINE.width / 2, y + h / 2, 8)}
+    fontWeight={600}
+    letterSpacing="0.3"
+  >
+    {children}
+  </text>
+);
+
+// Наклонная книга «JS»: до поворота это корешок 16×60. Повёрнута на −10°
+// вокруг середины низа: низ стоит на доске, верх уходит влево — к книге
+// «HTML». Наклон меньше оригинального (−12°): при такой толщине книга иначе
+// дотягивается до «AI Engineer».
+const LEAN = { x: 71.5, y: 18, h: 60 };
+const LEAN_TRANSFORM = `rotate(-10 ${LEAN.x + SPINE.width / 2} ${LEAN.y + LEAN.h})`;
 
 export const ShelfBooks: React.FC = () => (
   <ShelfSvg
@@ -264,11 +243,7 @@ export const ShelfBooks: React.FC = () => (
       </pattern>
       {/* Наклонная книга не заходит на лицевую грань доски */}
       <clipPath id="sb-lean-base">
-        <rect x="55" y="10" width="42" height="69" />
-      </clipPath>
-      {/* Скруглённый контур корешка наклонной книги (в её системе координат) */}
-      <clipPath id="sb-lean">
-        <rect x={LEAN.x} y={LEAN.y} width={LEAN.w} height={LEAN.h} rx="2" />
+        <rect x="50" y="10" width="47" height="69" />
       </clipPath>
     </defs>
 
@@ -280,128 +255,46 @@ export const ShelfBooks: React.FC = () => (
     <rect className="plank-top-edge" x="1.8" y="77.7" width="199.4" height="1.1" rx="0.5" />
     <rect className="plank-bottom-edge" x="1.8" y="86.3" width="199.4" height="1.1" rx="0.5" />
 
-    {/* ——— Белая книга «CSS» ——— */}
+    {/* ——— Книги CSS и HTML ——— */}
     <g>
-      <rect className="b-css-face" x="27" y="18" width="9" height="61" />
-      <rect className="b-css-side" x="36" y="18" width="9" height="61" />
-      {/* Тёмная шапка снизу, до верха доски */}
-      <rect className="ink-dark" x="27" y="63" width="9" height="16" />
-      <rect className="ink-darker" x="36" y="63" width="9" height="16" />
-      {/* Надпись — по центру корешка, в середине светлой части */}
-      <text className="b-css-text" {...SPINE_FONT} {...spineText(36, 40.5, 8.5)} fontWeight={700}>
+      <Spine x={28} y={18} h={61} color="nb-blue" />
+      <SpineLabel x={28} y={18} h={61}>
         CSS
-      </text>
-    </g>
-
-    {/* ——— Тёмная книга «HTML» ——— */}
-    <g>
-      {/* Узкая тень справа, как на оригинале */}
-      <rect className="b-html-shadow" x="61" y="7" width="2" height="72" />
-      {/* Светлое тело: белая и серая половины, снизу видно 16px */}
-      <rect className="b-html-face" x="45" y="6" width="8" height="73" />
-      <rect className="b-html-side" x="53" y="6" width="8" height="73" />
-      {/* Тёмная куртка сверху (до y=63) с кромками: светлее слева, темнее справа */}
-      <rect className="ink-dark" x="45" y="6" width="8" height="57" />
-      <rect className="ink-darker" x="53" y="6" width="8" height="57" />
-      <rect className="b-html-edge" x="45" y="6" width="1" height="57" />
-      <rect className="b-html-edge-r" x="60" y="6" width="1" height="57" />
-      <text
-        className="b-html-text"
-        {...SPINE_FONT}
-        {...spineText(53.5, 38, 8.5)}
-        fontWeight={700}
-        textLength={22}
-        lengthAdjust="spacingAndGlyphs"
-      >
+      </SpineLabel>
+      <Spine x={45} y={6} h={73} color="nb-red" />
+      <SpineLabel x={45} y={6} h={73}>
         HTML
-      </text>
+      </SpineLabel>
     </g>
 
     {/* ——— Наклонная книга «JS» ——— */}
     <g clipPath="url(#sb-lean-base)">
-      <g transform={LEAN_TRANSFORM} clipPath="url(#sb-lean)">
-        <rect className="b-lean-face" x={LEAN.x} y={LEAN.y} width={LEAN.w} height={LEAN.h} />
-        <rect
-          className="b-lean-side"
-          x={LEAN.x + LEAN.w / 2}
-          y={LEAN.y}
-          width={LEAN.w / 2}
-          height={LEAN.h}
-        />
-        {/* Тёмная шапка снизу — граница перпендикулярна корешку */}
-        <rect
-          className="ink-dark"
-          x={LEAN.x}
-          y={LEAN.y + LEAN.h - LEAN.cap}
-          width={LEAN.w / 2}
-          height={LEAN.cap}
-        />
-        <rect
-          className="ink-darker"
-          x={LEAN.x + LEAN.w / 2}
-          y={LEAN.y + LEAN.h - LEAN.cap}
-          width={LEAN.w / 2}
-          height={LEAN.cap}
-        />
-        <text
-          className="b-lean-text"
-          {...SPINE_FONT}
-          {...spineText(LEAN.x + LEAN.w / 2, LEAN.y + 23, 9)}
-          fontWeight={700}
-          textLength={9}
-          lengthAdjust="spacingAndGlyphs"
-        >
+      <g transform={LEAN_TRANSFORM}>
+        <Spine x={LEAN.x} y={LEAN.y} h={LEAN.h} color="nb-yellow" />
+        <SpineLabel x={LEAN.x} y={LEAN.y} h={LEAN.h} dark>
           JS
-        </text>
+        </SpineLabel>
       </g>
     </g>
 
     {/* ——— Книги стека ——— */}
     <g>
-      {/* AI Engineer */}
-      <rect className="nb-teal" x="92" y="14" width="16" height="65" rx="1.5" />
-      <rect x="92" y="14" width="16" height="3" rx="1.5" fill="rgba(0,0,0,0.22)" />
-      <rect x="92" y="76" width="16" height="3" fill="rgba(0,0,0,0.22)" />
-      <rect x="106" y="14" width="2" height="65" fill="rgba(0,0,0,0.12)" />
-      <text
-        className="nb-text-light"
-        {...SPINE_FONT}
-        {...spineText(100, 46.5, 8)}
-        fontWeight={600}
-        letterSpacing="0.3"
-      >
+      {/* AI Engineer выше остальных: длинное название должно помещаться
+          свободно, с полями сверху и снизу */}
+      <Spine x={92} y={6} h={73} color="nb-teal" />
+      <SpineLabel x={92} y={6} h={73}>
         AI Engineer
-      </text>
+      </SpineLabel>
 
-      {/* MLOps */}
-      <rect className="nb-orange" x="112" y="24" width="16" height="55" rx="1.5" />
-      <rect x="112" y="24" width="16" height="3" rx="1.5" fill="rgba(0,0,0,0.22)" />
-      <rect x="112" y="76" width="16" height="3" fill="rgba(0,0,0,0.22)" />
-      <rect x="126" y="24" width="2" height="55" fill="rgba(0,0,0,0.12)" />
-      <text
-        className="nb-text-dark"
-        {...SPINE_FONT}
-        {...spineText(120, 51.5, 8)}
-        fontWeight={600}
-        letterSpacing="0.3"
-      >
+      <Spine x={112} y={24} h={55} color="nb-orange" />
+      <SpineLabel x={112} y={24} h={55} dark>
         MLOps
-      </text>
+      </SpineLabel>
 
-      {/* Python */}
-      <rect className="nb-slate" x="132" y="20" width="16" height="59" rx="1.5" />
-      <rect x="132" y="20" width="16" height="3" rx="1.5" fill="rgba(0,0,0,0.22)" />
-      <rect x="132" y="76" width="16" height="3" fill="rgba(0,0,0,0.22)" />
-      <rect x="146" y="20" width="2" height="59" fill="rgba(0,0,0,0.12)" />
-      <text
-        className="nb-text-light"
-        {...SPINE_FONT}
-        {...spineText(140, 49.5, 8)}
-        fontWeight={600}
-        letterSpacing="0.3"
-      >
+      <Spine x={132} y={20} h={59} color="nb-slate" />
+      <SpineLabel x={132} y={20} h={59}>
         Python
-      </text>
+      </SpineLabel>
     </g>
 
     {/* ——— Цветок в горшке — сдвинут вправо: небольшой отступ от книг ——— */}
